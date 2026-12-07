@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Болтовой комплект",
+    "description": "Болт или шпилька, 0–2 гайки, шайбы с обеих сторон. Геометрия без резьбы.",
+    "version": "0.1.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Номинальный диаметр",
+          "type": "UserEnum",
+          "default": "M24",
+          "items": [
+            {
+              "key": "M8",
+              "text": "M8"
+            },
+            {
+              "key": "M10",
+              "text": "M10"
+            },
+            {
+              "key": "M12",
+              "text": "M12"
+            },
+            {
+              "key": "M14",
+              "text": "M14"
+            },
+            {
+              "key": "M16",
+              "text": "M16"
+            },
+            {
+              "key": "M20",
+              "text": "M20"
+            },
+            {
+              "key": "M24",
+              "text": "M24"
+            },
+            {
+              "key": "M30",
+              "text": "M30"
+            },
+            {
+              "key": "M36",
+              "text": "M36"
+            }
+          ]
+        },
+        {
+          "name": "Length",
+          "text": "Длина стержня L",
+          "type": "Length",
+          "default": 120,
+          "min": 5,
+          "max": 10000
+        },
+        {
+          "name": "Grip",
+          "text": "Толщина пакета G",
+          "type": "Length",
+          "default": 40,
+          "min": 0,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Components",
+      "text": "Комплектация",
+      "params": [
+        {
+          "name": "Head",
+          "text": "Шестигранная головка",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "HeadWasher",
+          "text": "Шайба со стороны головки",
+          "type": "Boolean",
+          "default": false
+        },
+        {
+          "name": "NutWasher",
+          "text": "Шайба со стороны гайки",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "NutCount",
+          "text": "Количество гаек со стороны гайки",
+          "type": "Integer",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Анкер прямой",
+    "description": "Условный прямой анкерный стержень с опциональной нижней пластиной, гайками и шайбой.",
+    "version": "0.1.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Номинальный диаметр",
+          "type": "UserEnum",
+          "default": "M24",
+          "items": [
+            {
+              "key": "M8",
+              "text": "M8"
+            },
+            {
+              "key": "M10",
+              "text": "M10"
+            },
+            {
+              "key": "M12",
+              "text": "M12"
+            },
+            {
+              "key": "M14",
+              "text": "M14"
+            },
+            {
+              "key": "M16",
+              "text": "M16"
+            },
+            {
+              "key": "M20",
+              "text": "M20"
+            },
+            {
+              "key": "M24",
+              "text": "M24"
+            },
+            {
+              "key": "M30",
+              "text": "M30"
+            },
+            {
+              "key": "M36",
+              "text": "M36"
+            }
+          ]
+        },
+        {
+          "name": "Length",
+          "text": "Полная длина стержня L",
+          "type": "Length",
+          "default": 300,
+          "min": 10,
+          "max": 10000
+        },
+        {
+          "name": "Projection",
+          "text": "Выступ над основанием H",
+          "type": "Length",
+          "default": 70,
+          "min": 1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Components",
+      "text": "Комплектация",
+      "params": [
+        {
+          "name": "Washer",
+          "text": "Верхняя шайба",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "NutCount",
+          "text": "Количество верхних гаек",
+          "type": "Integer",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "Plate",
+          "text": "Нижняя анкерная пластина",
+          "type": "Boolean",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "Plate",
+      "text": "Анкерная пластина",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 70,
+          "min": 1,
+          "max": 10000
+        },
+        {
+          "name": "Depth",
+          "text": "Глубина",
+          "type": "Length",
+          "default": 70,
+          "min": 1,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 10,
+          "min": 1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

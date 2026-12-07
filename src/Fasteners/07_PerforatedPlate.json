@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Пластина с 4 отверстиями",
+    "description": "Параметрическая пластина с четырьмя сквозными отверстиями; мм. Без расчёта прочности.",
+    "version": "0.5.2",
+    "author": "Renga KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "Dimensions",
+      "text": "Размеры",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 400,
+          "min": 40,
+          "max": 3000
+        },
+        {
+          "name": "Depth",
+          "text": "Высота / длина",
+          "type": "Length",
+          "default": 400,
+          "min": 40,
+          "max": 3000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 20,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "StepU",
+          "text": "Шаг U",
+          "type": "Length",
+          "default": 300,
+          "min": 10,
+          "max": 2900
+        },
+        {
+          "name": "StepV",
+          "text": "Шаг V",
+          "type": "Length",
+          "default": 300,
+          "min": 10,
+          "max": 2900
+        },
+        {
+          "name": "HoleDiameter",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 28,
+          "min": 5,
+          "max": 100
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

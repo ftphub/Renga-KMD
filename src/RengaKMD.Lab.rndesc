@@ -1,0 +1,9 @@
+<RengaPlugin>
+  <Name>Renga KMD</Name>
+  <Version>1.0</Version>
+  <Copyright>kartashov_ma, 2026</Copyright>
+  <RequiredAPIVersion>2.51</RequiredAPIVersion>
+  <PluginFilename>RengaKMD.Lab.dll</PluginFilename>
+  <Vendor>kartashov_ma</Vendor>
+  <PluginType>Net8</PluginType>
+</RengaPlugin>

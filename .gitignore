@@ -1,0 +1,20 @@
+# Local build and IDE outputs
+.vs/
+**/bin/
+**/obj/
+_build/
+*.user
+*.suo
+*.pdb
+*.log
+build-log.txt
+# Vendor resources obtained separately
+/sdk/*
+!/sdk/README.md
+/tools/RstBuilder/
+/src/IFCMap/*.json
+# Local model/test data and release archives
+/Reference/*.rnp
+/Reference/*.ifc
+/reports/
+*.zip

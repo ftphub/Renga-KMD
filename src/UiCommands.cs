@@ -1,0 +1,39 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using Microsoft.Win32;
+
+
+namespace RengaKMD.Lab;
+internal sealed partial class BetaWindow
+{
+    private string? auditRoot;
+    private MessageBoxResult auditConfirmResult=MessageBoxResult.Yes;
+    private bool auditSaveAccept=true;
+    private string lastUiOutcome="NOT_RUN";
+    private readonly TextBlock selectionHint=new(){FontSize=12,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,0)};
+    private sealed class InputNotice(string message):InvalidOperationException(message) { }
+    internal static bool IsUserNotice(Exception ex){if(ex is InputNotice||ex is NativeCore.PlateStyleMismatch)return true;if(ex is not InvalidOperationException)return false;
+        // Only known user-facing preconditions; never downgrade rollback, COM or verification failures.
+        string[] prefixes=["Предпросмотр: ","Скос должен быть меньше", "Некорректная деталь шаблона", "Недопустимая анкерная пластина", "Вы редактируете существующий узел", "Не найден исходный файл:", "Не найден исходный mapping", "Исходный JSON: укажите полный путь", "Каталог сохранения: укажите полный путь", "Для базы со штатной пластиной", "Для базы со штатным стилем", "Не подтверждена ориентация треугольного ребра", "Пластина уже входит в узел", "Анкер должен пройти", "Старая запись", "Миграция доступна", "Изменены контрольные параметры", "Запись состава", "Невозможно подтвердить миграцию", "Выберите ","Для базы выберите", "Для торцевой пластины выберите", "Нет балки", "Нет колонны", "Нет выбранных", "Сначала ", "Загрузите ", "Обновите каталог", "Обновите список", "Укажите полный путь", "Проверьте значение:", "Проверьте размеры и комплектацию", "Проверьте диапазоны", "Только прямые горизонтальные", "Только балки вдоль", "Только вертикальная штатная", "Балки должны быть параллельны", "Стыкуемые конструкции должны быть", "В зоне «", "Недопустимая толщина", "Отверстия пересекаются или выходят за край", "Диаметр отверстия должен", "Отверстие не оставляет", "В режиме редактирования", "Завершите редактирование", "Завершите режим редактирования", "Откройте узел из раздела", "Откройте пользовательский узел", "Этот шаблон пока не поддерживает замену", "Удаление только целого неизменённого узла", "Детали этого узла используются", "Максимум 30 деталей", "Сформируйте ведомость", "Крепёж не найден", "Более 1000 кандидатов", "Количество: целое", "Шаг меньше габарита", "Недопустимая плотность", "Нет совместимого профиля", "Профиль отсутствует в проекте", "Недопустимые размеры", "Скос / диаметр отверстия", "Нужен свободный зазор", "Торцы должны быть соосны", "Пластина должна перекрывать", "Пластина выходит за высоту", "Крепёж не помещается", "Комплект пересекает", "Заглушка меньше", "Заглушка должна", "Торец балки должен", "Столик не помещается", "Ширина столика должна", "Не подтверждена плоская грань", "Нет подтверждения плоской грани", "Нет подтверждения контакта", "Толщина 0–100 мм", "Завершите активную операцию", "Только локальный проект", "Откройте проект", "Откройте 3D-вид", "Текущий проект находится в совместном доступе", "Для этой грани уже есть", "Наклонная колонна не поддерживается", "Поддерживаются только прямые", "Пока поддерживаются оси", "Стороны 0–3000", "Пластина должна перекрывать габарит", "База меньше колонны", "Колонна должна стоять", "Нет плоского контакта", "Нет подтверждения опирания", "Ребро выходит", "Ребро пересекает", "Рёбра не помещаются", "Имя, точка привязки", "Детали шаблона пересекаются", "Пересечение габаритов созданных деталей", "Такой пользовательский узел уже есть", "Пакетный режим только", "Старые детали изменены", "Выделение, марки или геометрия", "Предпросмотр устарел", "Назначьте материал", "Назначьте явный стиль", "Закреплённый объект", "Закреплённая сборка", "Недостаточная длина стержня", "Недопустимый выступ", "Недопустимый типоразмер", "Вне диапазона:", "Некорректное число:", "На этой пластине уже есть крепёж", "Недопустимый шаг отверстий", "Пока только горизонтальная пластина", "Комплект не помещается", "Пластина меньше сечения", "Некорректные размеры базы", "Недостаточная длина или выступ", "Недопустимая высота колонны", "Стиль пластины отсутствует в проекте", "Стиль не найден или проект изменился"];
+        return prefixes.Any(p=>ex.Message.StartsWith(p,StringComparison.OrdinalIgnoreCase));
+    }
+    private (int Total,int Beams,int Columns,int Plates) SelectionSummary(){if(!app.HasProject())return (0,0,0,0);var objects=app.Project.Model.GetObjects();int total=0,b=0,c=0,p=0;foreach(int id in app.Selection.GetSelectedObjects()){var o=objects.GetById(id);if(o==null)continue;total++;if(o.ObjectType==Renga.EntityTypes.Beam)b++;if(o.ObjectType==Renga.EntityTypes.Column)c++;if(o.ObjectType==Renga.EntityTypes.Plate)p++;}return(total,b,c,p);}
+    private void RefreshSelectionHint(){try{var s=SelectionSummary();selectionHint.Text=$"Выделено в модели: {s.Total} · Балки: {s.Beams} · Колонны: {s.Columns} · Пластины: {s.Plates}";}catch{selectionHint.Text="Выделение недоступно. Перейдите к 3D-виду Renga.";}}
+    private void ValidateUiSelection(string label){if(currentPage is not ("library" or "host" or "search" or "base" or "fasteners"))return;
+        bool typical=currentPage=="library"&&label is "Создать узел" or "Предпросмотр / проверки";
+        bool host=currentPage=="host"&&label is "Проверить выбранную конструкцию" or "Создать штатную пластину на каркасе";
+        bool bas=currentPage=="base"&&label is "Проверить выбранную колонну" or "Создать базу с анкерами";
+        bool pattern=currentPage=="fasteners"&&label is "Проверить отверстия и комплектацию" or "Установить 4 комплекта";
+        if(!typical&&!host&&!bas&&!pattern)return;if(!app.HasProject())throw new InputNotice("Откройте локальный проект и 3D-вид Renga.");
+        var s=SelectionSummary();
+        if(typical&&editingTypical==null){int k=libraryKind?.SelectedIndex??-1;bool valid=k switch{0=>s.Total==2&&s.Beams==2,1=>s.Total==2&&s.Columns==2,3 or 6=>s.Total==2&&s.Beams==1&&s.Columns==1,5=>s.Total==2&&s.Columns==1&&s.Plates==1,7 or 8=>s.Total==1&&s.Beams==1,2 or 4 or 9 or 10=>s.Total==1&&s.Columns==1,_=>false};if(!valid)throw new InputNotice(k switch{0=>"Выделите две балки в 3D-модели Renga.",1=>"Выделите две колонны в 3D-модели Renga.",3 or 6=>"Выделите одну балку и одну колонну.",5=>"Выделите колонну и опорную пластину.",7 or 8=>"Выделите одну балку.",_=>"Выделите одну колонну."});}
+        if(host&&(s.Total!=1||s.Beams+s.Columns!=1))throw new InputNotice("Выделите одну штатную балку или колонну в 3D-модели Renga.");
+        if(bas&&(s.Total!=1||s.Columns!=1))throw new InputNotice("Выделите одну штатную колонну.");
+        if(pattern&&s.Total!=1)throw new InputNotice("Выделите одну штатную или STDL-пластину с четырьмя отверстиями.");
+    }
+    private readonly Dictionary<System.Windows.Controls.Button,Func<bool>> rowGates=new();
+    private void BindRowButtons(DataGrid table,Panel buttons,params string[] labels){var set=labels.ToHashSet();var commands=buttons.Children.OfType<System.Windows.Controls.Button>().Where(b=>set.Contains(b.Content?.ToString()??"")).ToList();foreach(var b in commands)rowGates[b]=()=>table.SelectedItem!=null;void Refresh(){foreach(var b in commands)b.IsEnabled=rowGates[b]();}table.SelectionChanged+=(_,_)=>Refresh();Refresh();}
+    private MessageBoxResult Confirm(string text,string title,MessageBoxButton buttons,MessageBoxImage icon,MessageBoxResult defaultResult=MessageBoxResult.None)=>auditRoot!=null?auditConfirmResult:MessageBox.Show(this,text,title,buttons,icon,defaultResult);
+    private bool ChooseSave(SaveFileDialog dialog){if(auditRoot==null)return dialog.ShowDialog(this)==true;if(!auditSaveAccept)return false;Directory.CreateDirectory(auditRoot);dialog.FileName=UniqueFile(auditRoot,Path.GetFileNameWithoutExtension(dialog.FileName),Path.GetExtension(dialog.FileName));return true;}
+}

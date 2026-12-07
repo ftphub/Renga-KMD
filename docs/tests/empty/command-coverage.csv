@@ -1,0 +1,110 @@
+﻿Раздел;Команда;Успешных действий;Отказов;Блокировок;Отмен;Проверок запроса к Windows;Ошибок;Не выполнено;Статус
+"Диагностика";"Выбранные объекты";1;0;0;0;0;0;0;ACTION_TESTED
+"Диагностика";"Детали и STEP-библиотека";1;0;0;0;0;0;0;ACTION_TESTED
+"Диагностика";"Открыть каталог отчётов";0;0;0;0;1;0;0;REQUEST_ONLY
+"Диагностика";"Проверить всё";0;0;0;0;0;0;1;GAP
+"Диагностика";"Состав модели";1;0;0;0;0;0;0;ACTION_TESTED
+"Диагностика";"Сохранить TXT";1;0;0;0;0;0;0;ACTION_TESTED
+"Диагностика";"Тест пластины";1;0;0;0;0;0;0;ACTION_TESTED
+"Диагностика";"ZIP полного отчёта";0;1;0;0;0;0;1;GAP
+"Сервис";"Диагностика";1;0;0;0;0;0;0;ACTION_TESTED
+"Сервис";"Проверить всё";0;0;0;0;0;0;1;GAP
+"assembly";"Обновить 3D-предпросмотр";1;0;0;0;0;0;0;ACTION_TESTED
+"assembly";"Создать сборку / группу";1;0;0;0;0;0;0;ACTION_TESTED
+"base";"Вставить узел в точку XYZ";1;0;0;0;0;0;0;ACTION_TESTED
+"base";"Обновить список стилей пластин и колонн";1;0;0;0;0;0;0;ACTION_TESTED
+"base";"Проверить выбранную колонну";1;0;0;0;0;0;0;ACTION_TESTED
+"base";"Создать базу с анкерами";1;2;0;0;0;0;0;ACTION_TESTED
+"custom";"Выйти из редактирования / новый шаблон";18;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Добавить деталь";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Загрузить заготовку";7;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Загрузить стили текущего проекта";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Загрузить JSON";12;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Заменить строку";18;0;1;0;0;0;0;ACTION_TESTED
+"custom";"Контроль результата";17;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Обновить библиотеку";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Перестроить узел";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Предпросмотр";18;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Пример: пластина и два ребра";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Редактировать выбранную";18;0;1;0;0;0;0;ACTION_TESTED
+"custom";"Создать мой узел";18;21;0;0;0;0;0;ACTION_TESTED
+"custom";"Сохранить мой узел";1;0;0;0;0;0;0;ACTION_TESTED
+"custom";"Убрать строку";1;0;1;0;0;0;0;ACTION_TESTED
+"details";"Прежние инструменты / готовые стили";1;0;0;0;0;0;0;ACTION_TESTED
+"details";"Создать штатную деталь";7;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Ведомость расчётной массы STDL";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Вся модель";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Выделенный крепёж";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Загрузить библиотеку RST";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Контроль результата";47;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Открыть каталог mapping";0;0;0;0;1;0;0;REQUEST_ONLY
+"fasteners";"Проверить отверстия и комплектацию";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Проверить параметры";90;47;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Расчёт комплектации";36;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Создать IFC mapping для всей модели";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Создать STDL-компонент";54;47;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Сохранить CSV";1;0;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Установить 4 комплекта";1;2;0;0;0;0;0;ACTION_TESTED
+"fasteners";"Экспортировать модель IFC4 с крепежом";1;0;0;0;0;0;0;ACTION_TESTED
+"home";"Открыть раздел";6;0;0;0;0;0;0;ACTION_TESTED
+"home";"Создать демонстрационный каталог узлов";1;0;0;1;0;0;0;ACTION_TESTED
+"host";"Проверить актуальность всех связей КМД";1;0;0;0;0;0;0;ACTION_TESTED
+"host";"Проверить выбранную конструкцию";1;0;0;0;0;0;0;ACTION_TESTED
+"host";"Создать штатную пластину на каркасе";1;2;0;0;0;0;0;ACTION_TESTED
+"library";"Вставить готовую базу";1;0;0;0;0;0;0;ACTION_TESTED
+"library";"Графический каталог";19;0;0;0;0;0;0;ACTION_TESTED
+"library";"Загрузить JSON";1;0;0;0;0;0;0;ACTION_TESTED
+"library";"Карточка каталога";18;0;0;0;0;0;0;ACTION_TESTED
+"library";"Контроль предпросмотра";18;0;0;0;0;0;0;ACTION_TESTED
+"library";"Контроль результата";18;0;0;0;0;0;0;ACTION_TESTED
+"library";"Новый узел / выйти";19;0;0;0;0;0;0;ACTION_TESTED
+"library";"Обновить стили пластин";19;0;0;0;0;0;0;ACTION_TESTED
+"library";"Пакет по выделению";1;0;0;0;0;0;0;ACTION_TESTED
+"library";"Перестроить";1;0;0;0;0;0;0;ACTION_TESTED
+"library";"Предпросмотр / проверки";20;32;0;0;0;0;0;ACTION_TESTED
+"library";"Создать узел";20;96;0;0;0;0;0;ACTION_TESTED
+"library";"Сохранить параметры";1;0;0;0;0;0;0;ACTION_TESTED
+"library";"Список";1;0;0;0;0;0;0;ACTION_TESTED
+"managed";"3D состава";1;0;1;0;0;0;0;ACTION_TESTED
+"managed";"В библиотеку JSON";1;0;1;0;0;0;0;ACTION_TESTED
+"managed";"Выделить детали";1;0;1;0;0;0;0;ACTION_TESTED
+"managed";"Обновить / проверить";5;0;0;0;0;0;0;ACTION_TESTED
+"managed";"Перенести все старые связи";1;0;0;0;0;0;0;ACTION_TESTED
+"managed";"Перенести старые связи";1;0;0;0;0;0;0;ACTION_TESTED
+"managed";"Редактировать узел";2;0;1;0;0;0;0;ACTION_TESTED
+"managed";"Сохранить отчёт JSON";1;0;0;0;0;0;0;ACTION_TESTED
+"managed";"Удалить целый узел";1;0;1;0;0;0;0;ACTION_TESTED
+"marks";"Контроль записи марки";1;0;0;0;0;0;0;ACTION_TESTED
+"marks";"Найти одинаковые / предпросмотр";2;0;0;0;0;0;0;ACTION_TESTED
+"marks";"Применить марки";2;1;0;0;0;0;0;ACTION_TESTED
+"parts";"Вся модель";1;0;0;0;0;0;0;ACTION_TESTED
+"parts";"Выделенные объекты";1;0;0;0;0;0;0;ACTION_TESTED
+"parts";"Сохранить XLSX";1;0;0;1;0;0;0;ACTION_TESTED
+"profiles";"Загрузить параметры";3;0;0;0;0;0;0;ACTION_TESTED
+"profiles";"Обновить каталог";1;0;0;0;0;0;0;ACTION_TESTED
+"profiles";"Создать штатную балку";1;0;0;0;0;0;0;ACTION_TESTED
+"profiles";"Создать штатную колонну";1;0;0;0;0;0;0;ACTION_TESTED
+"profiles";"Создать штатную пластину";1;0;0;0;0;0;0;ACTION_TESTED
+"search";"Выделить пару в Renga";1;0;1;0;0;0;0;ACTION_TESTED
+"search";"Найти кандидатов";1;1;0;0;0;0;0;ACTION_TESTED
+"search";"Перейти к библиотеке";1;0;1;0;0;0;0;ACTION_TESTED
+"search";"Сохранить список";1;0;0;0;0;0;0;ACTION_TESTED
+"shipping";"Ведомость сборок";1;0;0;0;0;0;0;ACTION_TESTED
+"shipping";"Контроль записи отправочной марки";1;0;0;0;0;0;0;ACTION_TESTED
+"shipping";"Предпросмотр марок";2;0;0;0;0;0;0;ACTION_TESTED
+"shipping";"Применить к определениям";2;1;0;0;0;0;0;ACTION_TESTED
+"shipping";"Сохранить CSV";1;0;0;0;0;0;0;ACTION_TESTED
+"step";"Вставить компонент STEP";1;1;0;0;0;0;0;ACTION_TESTED
+"step";"Выбрать файл STEP";1;0;0;0;0;0;0;ACTION_TESTED
+"step";"Добавить файл в библиотеку";1;0;0;0;0;0;0;ACTION_TESTED
+"step";"Обновить список STEP";1;0;0;0;0;0;0;ACTION_TESTED
+"step";"Открыть папку STEP";0;0;0;0;1;0;0;REQUEST_ONLY
+"step";"Открыть STEP/STP-библиотеку";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Вставить выбранный элемент";1;1;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Вставить по готовому стилю";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Добавить STEP/STP";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Обновить";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Обновить стили";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Открыть папку";0;0;0;0;1;0;0;REQUEST_ONLY
+"STEP / STP";"Создать демонстрационную базу колонны";1;0;0;0;0;0;0;ACTION_TESTED
+"STEP / STP";"Создать штатную пластину";1;0;0;0;0;0;0;ACTION_TESTED

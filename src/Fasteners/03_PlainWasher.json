@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Шайба плоская",
+    "description": "Плоская шайба нормального ряда.",
+    "version": "0.1.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Номинальный диаметр",
+          "type": "UserEnum",
+          "default": "M24",
+          "items": [
+            {
+              "key": "M8",
+              "text": "M8"
+            },
+            {
+              "key": "M10",
+              "text": "M10"
+            },
+            {
+              "key": "M12",
+              "text": "M12"
+            },
+            {
+              "key": "M14",
+              "text": "M14"
+            },
+            {
+              "key": "M16",
+              "text": "M16"
+            },
+            {
+              "key": "M20",
+              "text": "M20"
+            },
+            {
+              "key": "M24",
+              "text": "M24"
+            },
+            {
+              "key": "M30",
+              "text": "M30"
+            },
+            {
+              "key": "M36",
+              "text": "M36"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ports": []
+}
