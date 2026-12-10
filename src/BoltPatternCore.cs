@@ -20,6 +20,22 @@ internal sealed class BoltPatternCore(IApplication app,FastenerCore fasteners)
     // Plane coordinates for axial joints: X normal -> (Y,Z), Y normal -> (X,Z), Z normal -> (X,Y).
     private static Pt Project(Pt p,int axis)=>axis switch{0=>new(p.Y,p.Z,p.X),1=>new(p.X,p.Z,p.Y),2=>p,_=>throw new ArgumentOutOfRangeException(nameof(axis))};
     internal static bool BoreClearProjected(IProject p,int id,int axis,double u,double v,double radius){var tris=Triangles(p,id).Select(t=>new Tri(Project(t.A,axis),Project(t.B,axis),Project(t.C,axis))).ToList();return BoreClear(tris,u,v,radius);}
+    internal static (bool Clear,double Distance,int Triangles,bool CentreHit) BoreDiagnosticProjected(IProject p,int id,int axis,double u,double v,double radius){
+        var tris=Triangles(p,id).Select(t=>new Tri(Project(t.A,axis),Project(t.B,axis),Project(t.C,axis))).ToList();
+        bool hit=tris.Any(t=>Hit(t,u,v));double min=tris.Min(t=>Math.Min(SegmentDistance2(t.A,t.B,u,v),Math.Min(SegmentDistance2(t.B,t.C,u,v),SegmentDistance2(t.C,t.A,u,v))));
+        return (!hit&&min>radius*radius,hit?0:Math.Sqrt(min),tris.Count,hit);
+    }
+    // For an unoccupied nominal circular bore, verify the actual tessellated rim on both faces.
+    // The inscribed polygon radius is measured, not inferred from a relaxed arbitrary tolerance.
+    internal static bool VerifyNominalBore(IProject p,int id,int axis,double u,double v,double n0,double n1,double radius,out string detail){
+        var tris=Triangles(p,id).Select(t=>new Tri(Project(t.A,axis),Project(t.B,axis),Project(t.C,axis))).ToList();
+        var pts=tris.SelectMany(t=>new[]{t.A,t.B,t.C}).Distinct().ToList();double predicted=radius;int count=0;
+        foreach(double z in new[]{n0,n1}){var ring=pts.Where(t=>Math.Abs(t.Z-z)<.05&&Math.Abs(Math.Sqrt((t.X-u)*(t.X-u)+(t.Y-v)*(t.Y-v))-radius)<.05).Select(t=>Math.Atan2(t.Y-v,t.X-u)).Distinct().OrderBy(a=>a).ToArray();
+            if(ring.Length<8){detail="Недостаточно вершин номинального обода: "+ring.Length;return false;}
+            double gap=ring[0]+2*Math.PI-ring[^1];for(int i=1;i<ring.Length;i++)gap=Math.Max(gap,ring[i]-ring[i-1]);if(gap>Math.PI/4+.01){detail="Неполный обод отверстия";return false;}
+            predicted=Math.Min(predicted,radius*Math.Cos(gap/2));count+=ring.Length;}
+        bool clear=BoreClear(tris,u,v,predicted-.10);detail=FormattableString.Invariant($"Номинальные ободы на двух гранях: {count} вершин; радиус вписанного круга по угловому шагу={predicted:R}; проверка свободного прохода={clear}");return clear;
+    }
     internal static bool SurfacePoint(IProject p,int id,int axis,double u,double v,double normal){return Triangles(p,id).Select(t=>new Tri(Project(t.A,axis),Project(t.B,axis),Project(t.C,axis))).Any(t=>Math.Abs(t.A.Z-normal)<.15&&Math.Abs(t.B.Z-normal)<.15&&Math.Abs(t.C.Z-normal)<.15&&Hit(t,u,v));}
     internal static void CheckEllipse(IProject p,int id,int axis,double u,double v,double n0,double width,double height,double thickness){var pts=Triangles(p,id).SelectMany(t=>new[]{Project(t.A,axis),Project(t.B,axis),Project(t.C,axis)}).Distinct().ToList();double a=width/2,b=height/2;double tol=.15/Math.Min(a,b);NativeCore.Need(tol<.2,"Эллипс слишком мал для проверки сетки");double R(Pt pt)=>Math.Sqrt(Math.Pow((pt.X-u)/a,2)+Math.Pow((pt.Y-v)/b,2));NativeCore.Need(pts.All(pt=>R(pt)<=1+tol&&pt.Z>=n0-.15&&pt.Z<=n0+thickness+.15),"Эллипс не совпал с заданными центром/размерами");foreach(double z in new[]{n0,n0+thickness}){var angles=pts.Where(pt=>Math.Abs(pt.Z-z)<.15&&Math.Abs(R(pt)-1)<=tol).Select(pt=>Math.Atan2((pt.Y-v)/b,(pt.X-u)/a)).Distinct().OrderBy(x=>x).ToArray();NativeCore.Need(angles.Length>=3,"Недостаточно точек обода эллипса");double gap=angles[0]+2*Math.PI-angles[^1];for(int i=1;i<angles.Length;i++)gap=Math.Max(gap,angles[i]-angles[i-1]);NativeCore.Need(gap<=2*Math.PI/3+.02,"Обод не подтверждён вокруг центра");}}
     private static double SegmentDistance2(Pt a,Pt b,double x,double y){double dx=b.X-a.X,dy=b.Y-a.Y,l=dx*dx+dy*dy;double u=l<1e-18?0:Math.Clamp(((x-a.X)*dx+(y-a.Y)*dy)/l,0,1);double px=x-a.X-u*dx,py=y-a.Y-u*dy;return px*px+py*py;}

@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Стыковой сварной шов",
+    "description": "Условный объём стыкового шва прямоугольного либо V-образного сечения.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Shape",
+          "text": "Сечение",
+          "type": "UserEnum",
+          "default": "V",
+          "items": [
+            {
+              "key": "I",
+              "text": "Прямоугольное I"
+            },
+            {
+              "key": "V",
+              "text": "Трапециевидное V"
+            }
+          ]
+        },
+        {
+          "name": "Length",
+          "text": "Длина по Z",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Depth",
+          "text": "Глубина / толщина",
+          "type": "Length",
+          "default": 10,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Root",
+          "text": "Ширина корня",
+          "type": "Length",
+          "default": 3,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Top",
+          "text": "Ширина верха",
+          "type": "Length",
+          "default": 14,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

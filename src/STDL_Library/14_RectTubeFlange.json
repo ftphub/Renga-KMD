@@ -1,0 +1,195 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Прямоугольный фланец для труб",
+    "description": "Прямоугольный наружный контур и проход с регулируемыми радиусами.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Наружная ширина",
+          "type": "Length",
+          "default": 260,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Наружная высота",
+          "type": "Length",
+          "default": 220,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 16,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "OuterRadius",
+          "text": "Наружный радиус",
+          "type": "Length",
+          "default": 12,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "BoreWidth",
+          "text": "Ширина прохода",
+          "type": "Length",
+          "default": 140,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "BoreHeight",
+          "text": "Высота прохода",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "BoreRadius",
+          "text": "Радиус прохода",
+          "type": "Length",
+          "default": 10,
+          "min": 0,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Holes",
+      "text": "Сетка отверстий",
+      "params": [
+        {
+          "name": "NX",
+          "text": "Количество X (0 — без отверстий)",
+          "type": "Integer",
+          "default": 2,
+          "min": 0,
+          "max": 16
+        },
+        {
+          "name": "NY",
+          "text": "Количество Y (0 — без отверстий)",
+          "type": "Integer",
+          "default": 2,
+          "min": 0,
+          "max": 16
+        },
+        {
+          "name": "Mode",
+          "text": "Способ задания сетки",
+          "type": "UserEnum",
+          "default": "Step",
+          "items": [
+            {
+              "key": "Step",
+              "text": "Шаг от центра"
+            },
+            {
+              "key": "Margins",
+              "text": "Отступы от краёв"
+            }
+          ]
+        },
+        {
+          "name": "StepX",
+          "text": "Шаг X",
+          "type": "Length",
+          "default": 210,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "StepY",
+          "text": "Шаг Y",
+          "type": "Length",
+          "default": 170,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Left",
+          "text": "Отступ слева",
+          "type": "Length",
+          "default": 40,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Right",
+          "text": "Отступ справа",
+          "type": "Length",
+          "default": 40,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Bottom",
+          "text": "Отступ снизу",
+          "type": "Length",
+          "default": 40,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Top",
+          "text": "Отступ сверху",
+          "type": "Length",
+          "default": 40,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "OffsetX",
+          "text": "Смещение X",
+          "type": "Length",
+          "default": 0,
+          "min": -10000,
+          "max": 10000
+        },
+        {
+          "name": "OffsetY",
+          "text": "Смещение Y",
+          "type": "Length",
+          "default": 0,
+          "min": -10000,
+          "max": 10000
+        },
+        {
+          "name": "Diameter",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 22,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

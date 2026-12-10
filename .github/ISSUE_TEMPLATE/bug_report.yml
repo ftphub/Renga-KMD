@@ -1,0 +1,29 @@
+name: Ошибка модуля
+description: Сообщить о воспроизводимой ошибке Renga KMD
+title: '[Ошибка] '
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Версии Renga и Renga KMD
+      placeholder: Renga 9.4.34553.0 / KMD 1.5.0 PRE-RELEASE
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      description: Раздел, активный вид, выбранные объекты, параметры и команда.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Ожидаемый и фактический результат
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Скриншот и фрагмент отчёта
+      description: Проверьте материалы на конфиденциальность; не публикуйте рабочий RNP, полные журналы или IFC без согласования.

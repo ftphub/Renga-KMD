@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Прерывистый угловой шов",
+    "description": "Ряд треугольных валиков с заданной длиной и шагом.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Leg",
+          "text": "Катет",
+          "type": "Length",
+          "default": 6,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Segment",
+          "text": "Длина участка",
+          "type": "Length",
+          "default": 50,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Pitch",
+          "text": "Шаг начала участков",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Count",
+          "text": "Количество участков",
+          "type": "Integer",
+          "default": 4,
+          "min": 1,
+          "max": 100
+        },
+        {
+          "name": "Offset",
+          "text": "Отступ первого участка",
+          "type": "Length",
+          "default": 0,
+          "min": 0,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

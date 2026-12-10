@@ -1,0 +1,12 @@
+PASS: 104 RST / 104 JSON / 104 Lua; ZIP CRC; extracted source equality; version field; default schema constraints.
+Fields: {'Boolean': 33, 'Id': 104, 'Integer': 49, 'Length': 633, 'Real': 11, 'String': 272, 'UserEnum': 42}
+Not verified: official RST checksum algorithm, C# compilation, COM parameter behaviour, actual Renga geometry or IFC.
+PASS: 58 recipes x 2 parameter sets; formula shapes, positive dimensions, nominal M20 hole/bolt geometry and conservative internal AABB compatibility.
+Families: {'Базы и башмаки': 12, 'Стыки и накладки': 12, 'Опоры и консоли': 12, 'Фасонки и связи': 11, 'Рёбра и диафрагмы': 9, 'Заглушки и обоймы': 2}
+Default component slots: 188
+Not checked: compilation, Renga geometry/host compatibility, structural suitability, Windows UI.
+Additional checks performed during packaging:
+- All 104 .rst files byte-identical to the user-supplied out.zip; inner JSON/Lua extracted exactly.
+- All original files from 1.1.0 retained. The original Fasteners, STDL_SOURCE and ConnectionCatalog files are unchanged byte-for-byte.
+- csproj and rndesc parse as XML; delimiter balance of modified FastenerCore and two new C# files checked lexically (not a compiler).
+- Windows/Visual Studio/MSBuild/COM/Renga were not available. No DLL built; no runtime PASS claimed.

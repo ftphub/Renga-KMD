@@ -1,0 +1,23 @@
+Renga KMD 1.3.2 RC — static verification
+Input: KMD-261209-142954-b19fc0-All.zip; ZIP CRC OK; PRECHECK FAIL, five subsequent stages NOT_RUN.
+Reference SHA256: 302ba5edad75049141d4dbc8cfb98a40e3bb0b1f118156f0f270a91bf51cc72d; delivered clean RNP and original identical.
+Previous files: 546; changed: 10; added before this report: 1.
+Protected files byte-identical: 428/428.
+RST counts: 104 extended, 7 legacy.
+Descriptor/project XML parse: OK; version 1.3.2.0 (descriptor/assembly).
+Reference deployment TargetPath and pinned SHA256 checked in sources and BUILD.ps1.
+Old strict type whitelist removed; source check verifies no CloseProject(true) call.
+No actual C# compilation, COM execution, or Renga testing in this environment.
+Changed existing files:
+BUILD.ps1
+README.md
+src/BetaWindow.cs
+src/FullLab.cs
+src/LabWindow.cs
+src/RengaKMD.Lab.csproj
+src/RengaKMD.Lab.rndesc
+src/StdlLibraryCore.cs
+src/UnifiedDiagnostics.cs
+src/WorkbenchWindow.cs
+New files:
+QUICKSTART_132.md

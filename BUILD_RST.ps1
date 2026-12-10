@@ -5,13 +5,6 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $log=Join-Path $dir 'rst-build.log'
 $stage=Join-Path $dir ('.stage-'+[Guid]::NewGuid().ToString('N'))
 $builder=Join-Path $PSScriptRoot 'tools\RstBuilder\RstBuilder.exe'
-if (!(Test-Path -LiteralPath $builder)) {
-  $ready = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\Fasteners') -Filter '*.rst' -File)
-  if ($ready.Count -ne 7) { throw 'RstBuilder missing and seven supplied RST templates not found.' }
-  foreach ($f in $ready) { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $dir $f.Name) -Force }
-  'Using seven supplied RST templates; optional RstBuilder not installed.' | Set-Content -Encoding UTF8 $log
-  exit 0
-}
 try {
   'STDL SDK RstBuilder; output templates built from the supplied source, no original files overwritten.' | Set-Content -Encoding UTF8 $log
   New-Item -ItemType Directory -Force -Path $stage | Out-Null

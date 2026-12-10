@@ -1,0 +1,4 @@
+PASS: 58 recipes x 2 parameter sets; formula shapes, positive dimensions, nominal M20 hole/bolt geometry and conservative internal AABB compatibility.
+Families: {'Базы и башмаки': 12, 'Стыки и накладки': 12, 'Опоры и консоли': 12, 'Фасонки и связи': 11, 'Рёбра и диафрагмы': 9, 'Заглушки и обоймы': 2}
+Default component slots: 188
+Not checked: compilation, Renga geometry/host compatibility, structural suitability, Windows UI.

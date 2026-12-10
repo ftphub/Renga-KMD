@@ -1,0 +1,26 @@
+Static checks only; no Windows compiler or Renga execution.
+Original 190 / current 191 Test calls.
+Button inventory: 97 entries (including dynamic labels and 6 start cards; no runtime claim).
+SDK, STDL source, RST, IFCMap, reference RNP/IFC, STEP fixtures byte-identical to 0.5.3.
+XML project and descriptor parsed; mapping JSON parsed.
+No original archive file removed.
+Main labels each appear in the audit source.
+CustomNodes right ScrollViewer assigned to column 1.
+Run060 executes before final IFC queue.
+Changed files:
+RengaKMD-Lab/README.md
+RengaKMD-Lab/src/BetaWindow.cs
+RengaKMD-Lab/src/FullLab.cs
+RengaKMD-Lab/src/LabWindow.cs
+RengaKMD-Lab/src/ModelNodeWindow.cs
+RengaKMD-Lab/src/ModelNodesCore.cs
+RengaKMD-Lab/src/RengaKMD.Lab.csproj
+RengaKMD-Lab/src/ToolsWindow.cs
+RengaKMD-Lab/src/WorkbenchTools.cs
+RengaKMD-Lab/src/WorkbenchWindow.cs
+New files:
+VERIFICATION_060.md
+QUICKSTART_060.md
+src/UiAudit.cs
+src/UiAuditTests.cs
+src/UiCommands.cs

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Опорный ролик",
+    "description": "Опорный ролик. ",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "RollD",
+          "text": "Диаметр ролика",
+          "type": "Length",
+          "default": 80,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "RollL",
+          "text": "Длина ролика",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "PinD",
+          "text": "Диаметр пальца",
+          "type": "Length",
+          "default": 25,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "PinL",
+          "text": "Длина пальца",
+          "type": "Length",
+          "default": 140,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

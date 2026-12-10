@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Закладная пластина с наклонными анкерами",
+    "description": "Закладная пластина с наклонными анкерами. Геометрический комплект; межосевые расстояния задаются вручную. Проверка взаимных коллизий наклонных/гнутых стержней не выполнена.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "PlateW",
+          "text": "Ширина пластины",
+          "type": "Length",
+          "default": 220,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "PlateH",
+          "text": "Высота пластины",
+          "type": "Length",
+          "default": 220,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "PlateT",
+          "text": "Толщина пластины",
+          "type": "Length",
+          "default": 12,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "RodD",
+          "text": "Диаметр анкера",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "RodL",
+          "text": "Длина анкера",
+          "type": "Length",
+          "default": 300,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Angle",
+          "text": "Наклон анкера от вертикали, град.",
+          "type": "Real",
+          "default": 15,
+          "min": 0,
+          "max": 60
+        }
+      ]
+    },
+    {
+      "name": "Anchors",
+      "text": "Анкеры",
+      "params": [
+        {
+          "name": "NX",
+          "text": "Количество X",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "NY",
+          "text": "Количество Y",
+          "type": "Integer",
+          "default": 2,
+          "min": 1,
+          "max": 12
+        },
+        {
+          "name": "StepX",
+          "text": "Шаг X",
+          "type": "Length",
+          "default": 140,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "StepY",
+          "text": "Шаг Y",
+          "type": "Length",
+          "default": 140,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

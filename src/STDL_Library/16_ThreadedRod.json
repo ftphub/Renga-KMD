@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Шпилька с гайками",
+    "description": "Прямой стержень с независимыми комплектами на обоих концах.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Диаметр",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 160,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Grip",
+          "text": "Толщина пакета",
+          "type": "Length",
+          "default": 80,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "BottomFree",
+          "text": "Выступ снизу до пакета",
+          "type": "Length",
+          "default": 40,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Hardware",
+      "text": "Гайки и шайбы",
+      "params": [
+        {
+          "name": "NutCount",
+          "text": "Гаек на каждом конце",
+          "type": "Integer",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "Washer",
+          "text": "Шайба",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "Across",
+          "text": "Размер под ключ",
+          "type": "Length",
+          "default": 36,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "NutHeight",
+          "text": "Высота гайки",
+          "type": "Length",
+          "default": 21.5,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "WasherOD",
+          "text": "Диаметр шайбы",
+          "type": "Length",
+          "default": 44,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "WasherID",
+          "text": "Отверстие шайбы",
+          "type": "Length",
+          "default": 25,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "WasherT",
+          "text": "Толщина шайбы",
+          "type": "Length",
+          "default": 4,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Ends",
+      "text": "Комплектация концов",
+      "params": [
+        {
+          "name": "BottomNuts",
+          "text": "Нижние гайки",
+          "type": "Integer",
+          "default": 1,
+          "min": 0,
+          "max": 2
+        },
+        {
+          "name": "BottomWasher",
+          "text": "Нижняя шайба",
+          "type": "Boolean",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

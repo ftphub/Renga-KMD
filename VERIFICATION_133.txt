@@ -1,0 +1,8 @@
+Renga KMD 1.3.3 RC — static verification
+Inputs: both user ZIP reports from 14:46:14 and 14:46:38.
+Both CRC OK; PRECHECK FAIL (dirty current project); CORE/DRAWING_DRAFT/GALLERY/STDL/IFC_MIXED NOT_RUN.
+Reference SHA256 verified; descriptor and csproj XML parsed, descriptor 1.3.3.0.
+SaveAs uses explicit user confirmation, new path and overwrite=false. CloseProject(false) only.
+A full test uses a newly copied RNP at the exact session path, not the current project.
+Protected library/reference/SDK/etc files unchanged: 410.
+Windows MSBuild/COM/WPF and Renga runtime NOT TESTED.

@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Сварной тавр с отверстиями",
+    "description": "Сварной тавр с отверстиями. Упрощённый сварной/гнутый профиль, без прокатных радиусов; ось Z.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Height",
+          "text": "Высота",
+          "type": "Length",
+          "default": 160,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 250,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Web",
+          "text": "Толщина стенки",
+          "type": "Length",
+          "default": 8,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Flange",
+          "text": "Толщина полки",
+          "type": "Length",
+          "default": 12,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Holes",
+      "text": "Отверстия в стенке",
+      "params": [
+        {
+          "name": "Count",
+          "text": "Количество вдоль оси",
+          "type": "Integer",
+          "default": 3,
+          "min": 0,
+          "max": 16
+        },
+        {
+          "name": "Pitch",
+          "text": "Шаг",
+          "type": "Length",
+          "default": 65,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Hole",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 22,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Offset",
+          "text": "Смещение по высоте",
+          "type": "Length",
+          "default": 0,
+          "min": -1000,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

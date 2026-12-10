@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Круглый фланец",
+    "description": "Круглая пластина с центральным отверстием и болтовой окружностью.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Outer",
+          "text": "Наружный диаметр",
+          "type": "Length",
+          "default": 250,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Inner",
+          "text": "Внутренний диаметр (0 — глухой)",
+          "type": "Length",
+          "default": 125,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 18,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Holes",
+      "text": "Болтовая окружность",
+      "params": [
+        {
+          "name": "Count",
+          "text": "Количество отверстий",
+          "type": "Integer",
+          "default": 8,
+          "min": 0,
+          "max": 64
+        },
+        {
+          "name": "PCD",
+          "text": "Диаметр болтовой окружности",
+          "type": "Length",
+          "default": 200,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Diameter",
+          "text": "Диаметр отверстий",
+          "type": "Length",
+          "default": 18,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Angle",
+          "text": "Начальный угол, градусы",
+          "type": "Real",
+          "default": 0,
+          "min": -360,
+          "max": 360
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

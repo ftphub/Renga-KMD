@@ -13,13 +13,13 @@ internal sealed class NumberingCore(IApplication app)
     internal sealed record Row(int Id,Guid Guid,string Type,string Name,string OldMark,string NewMark,string Fingerprint,string Material,int Quantity);
     internal sealed record Plan(Guid ModelId,List<Row> Rows);
     private sealed record Candidate(int Id,Guid Guid,string Type,string Name,string OldMark,string Key,string Material);
-    private readonly record struct Pt(double X,double Y,double Z);
-    private sealed record Tri(Pt A,Pt B,Pt C,int GridType);
+    internal readonly record struct Pt(double X,double Y,double Z);
+    internal sealed record Tri(Pt A,Pt B,Pt C,int GridType);
     private static string Mark(IModelObject o){var c=o.GetParameters();if(!c.Contains(Parameters.Mark))return "";var q=c.Get(Parameters.Mark);return q.HasValue?q.GetStringValue()??"":"";}
     private static string Prefix(Guid type)=>type==EntityTypes.Plate?"P":type==EntityTypes.Beam?"B":type==EntityTypes.Column?"C":"";
     private static string Hash(string s)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
     private static string Q(double x,double step)=>Math.Round(x/step,MidpointRounding.AwayFromZero).ToString("0",CultureInfo.InvariantCulture);
-    private static string MeshKey(List<Tri> ts){
+    internal static string MeshKey(List<Tri> ts){
         NativeCore.Need(ts.Count>0,"Нет экспортной сетки");
         var pts=ts.SelectMany(t=>new[]{t.A,t.B,t.C}).ToArray();
         NativeCore.Need(pts.All(t=>double.IsFinite(t.X)&&double.IsFinite(t.Y)&&double.IsFinite(t.Z)),"Некорректная геометрия");
@@ -29,7 +29,7 @@ internal sealed class NumberingCore(IApplication app)
         var keys=ts.Select(t=>t.GridType.ToString(CultureInfo.InvariantCulture)+":"+string.Join(";",new[]{K(t.A),K(t.B),K(t.C)}.OrderBy(k=>k,StringComparer.Ordinal))).OrderBy(k=>k,StringComparer.Ordinal);
         return Hash(string.Join("\n",keys));
     }
-    private static Dictionary<int,List<Tri>> Meshes(IProject p,HashSet<int> wanted){
+    internal static Dictionary<int,List<Tri>> Meshes(IProject p,HashSet<int> wanted){
         var result=wanted.ToDictionary(x=>x,x=>new List<Tri>());var c=p.DataExporter.GetObjects3D();
         for(int i=0;i<c.Count;i++){var o=c.Get(i);if(!result.TryGetValue(o.ModelObjectId,out var list))continue;
             for(int j=0;j<o.MeshCount;j++){var mesh=o.GetMesh(j);for(int k=0;k<mesh.GridCount;k++){var g=mesh.GetGrid(k);

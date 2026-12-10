@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Регулируемая резьбовая опора",
+    "description": "Регулируемая резьбовая опора. Условная резьбовая опора; резьба не моделируется.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "BaseW",
+          "text": "Ширина основания",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "BaseL",
+          "text": "Длина основания",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "BaseT",
+          "text": "Толщина основания",
+          "type": "Length",
+          "default": 12,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Diameter",
+          "text": "Диаметр стержня",
+          "type": "Length",
+          "default": 30,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 160,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Projection",
+          "text": "Выступ",
+          "type": "Length",
+          "default": 80,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Across",
+          "text": "Размер под ключ",
+          "type": "Length",
+          "default": 46,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "NutH",
+          "text": "Высота гайки",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadD",
+          "text": "Диаметр головки",
+          "type": "Length",
+          "default": 60,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadH",
+          "text": "Высота головки",
+          "type": "Length",
+          "default": 14,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SleeveD",
+          "text": "Диаметр корпуса",
+          "type": "Length",
+          "default": 50,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SleeveL",
+          "text": "Высота корпуса",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

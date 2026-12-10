@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Подъёмная траверса",
+    "description": "Подъёмная траверса. Условная траверса; грузоподъёмность и сварные соединения не рассчитаны.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 1600,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 150,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Высота",
+          "type": "Length",
+          "default": 220,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Web",
+          "text": "Толщина стенки",
+          "type": "Length",
+          "default": 10,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Flange",
+          "text": "Толщина полки",
+          "type": "Length",
+          "default": 16,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "PlateT",
+          "text": "Толщина пластины",
+          "type": "Length",
+          "default": 20,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Bore",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 45,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Offset",
+          "text": "Смещение",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

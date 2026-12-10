@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Косая шайба",
+    "description": "Прямоугольная шайба с наклонной верхней гранью и отверстием.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Ширина X",
+          "type": "Length",
+          "default": 50,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Высота Y",
+          "type": "Length",
+          "default": 50,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "MinT",
+          "text": "Минимальная толщина",
+          "type": "Length",
+          "default": 4,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "MaxT",
+          "text": "Максимальная толщина",
+          "type": "Length",
+          "default": 9,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Hole",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 26,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

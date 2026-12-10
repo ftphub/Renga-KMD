@@ -1,38 +1,11 @@
-# Сборка и структура проекта
+# Сборка исходников (для разработчиков)
 
-## Требования
+Требуется исходный комплект `RengaKMD_v1.5.0_PRE_RELEASE_SOURCE.zip` и законный доступ к SDK 2.51. Распространение SDK и иных сторонних ресурсов требует проверки правообладателем.
 
-- Visual Studio 2022, рабочая нагрузка «Разработка классических приложений .NET», MSBuild и .NET 8 SDK.
-- Windows x64, SDK Renga COM API 2.51: `RengaCOMAPI.tlb` и `Renga.NET8.PluginUtility.dll`.
-- Три штатных IFC JSON из совместимой установки Renga: `export_type.json`, `export_attr_qto_pset.json`, `export_layer.json`.
-- Опционально STDL SDK 4.4 (`RstBuilder.exe`, `StyleTemplate.dll`) для пересборки RST.
+1. Распаковать исходники. Visual Studio 2022 с .NET Desktop Development, SDK .NET 8, x64.
+2. Официальный SDK ZIP можно подготовить командой `./PREPARE_SDK.ps1 -SdkZip "C:\path\sdk.zip"`: требуются RengaCOMAPI.tlb и Renga.NET8.PluginUtility.dll. Не используйте непроверенную версию SDK.
+3. Из Developer PowerShell: `./BUILD.ps1` (или `./BUILD.ps1 -SdkZip "C:\path\sdk.zip"`). Альтернатива: открыть RengaKMD.Lab.sln, выбрать Release x64 и пересобрать.
+4. Готовый комплект находится в `_build\RengaKMD.Lab`. BUILD.ps1 проверяет Reference, дескриптор, 8 STEP, 7 исходных и 104 расширенных RST с JSON/Lua, IFC mapping. BUILD_RST.ps1 перестраивает исходные семь RST при наличии инструмента RstBuilder; при ошибке сохраняет поставленные RST. Сторонний RstBuilder не распространяйте без проверки разрешения.
+5. Установить весь выходной комплект; проверить загрузку и диагностику. Версия 1.5.0.0. Не переименовывайте формат версии дескриптора в 1.5.0 (три числа).
 
-## Сборка
-
-В Developer PowerShell for VS 2022 из корня репозитория:
-
-```powershell
-.\PREPARE_SDK.ps1 -SdkZip 'D:\SDK\RengaSDK.zip'
-.\PREPARE_IFCMAP.ps1 -Directory 'D:\Renga\IFCMap'
-.\BUILD.ps1
-```
-
-Можно открыть `RengaKMD.Lab.sln` и выбрать **Release | x64** после подготовки зависимостей. Выход: `_build/RengaKMD.Lab`. COMFileReference требует Windows/MSBuild; обычный `dotnet build` на Linux не является поддерживаемым способом. Если нужен новый RST, положите инструменты официального SDK в `tools/RstBuilder/`; `BUILD_RST.ps1` автоматически воспользуется ими. Без них используются семь приложенных RST из `src/Fasteners`.
-
-Сценарии подготовки и упаковки обновлены для публикации: проверка семи шаблонов вместо шести, необязательный локальный RstBuilder, локальные IFC-настройки. C# и проектный файл сохранены без изменений от испытанной версии. Изменённые PowerShell-скрипты ещё не испытаны в Windows. При сборке в VS используйте чистое дерево и проверьте комплектность выхода.
-
-## Структура
-
-| Путь | Назначение |
-|---|---|
-| `src/` | C# / WPF / COM, моделирование, интерфейс, тесты |
-| `src/Fasteners/` | Lua, JSON и семь готовых RST |
-| `src/Fixtures/` | Восемь STEP-примеров |
-| `src/Assets/` | Иконки |
-| `STDL_SOURCE/` | Раздельные исходники шаблонов |
-| `sdk/` | Локальный официальный SDK (не коммитить) |
-| `src/IFCMap/` | Локальные настройки IFC (не коммитить) |
-| `Reference/` | Пример JSON; эталонные модели — отдельно |
-| `docs/` | Руководства, снимки, результаты испытаний |
-
-Дескриптор `RengaKMD.Lab.rndesc`: `<Version>1.0</Version>` — версия формата описания плагина, не номер релиза. Номер сборки 1.0.3 задаётся в `RengaKMD.Lab.csproj`.
+Проверенный бинарный комплект уже существует; для публикации неизменённого 1.5.0 повторная компиляция не нужна. Новый билд после изменений требует новой приёмки.

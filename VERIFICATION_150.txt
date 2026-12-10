@@ -1,0 +1,39 @@
+Renga KMD 1.5.0 PRE-RELEASE — verification
+Baseline: 1.4.0 Compile FIX (user-tested) + Weld Options PATCH.
+Files modified relative to compile-fix: 21. Added before this report: 5. Removed: 0.
+Protected files byte-identical: 424 (RST/Lua/catalog/fixtures/SDK/reference/IFC/resources).
+104 expanded and 7 legacy RST ZIP integrity: PASS.
+Descriptor/project/build version: PASS (1.5.0.0).
+Known boundary tuples: 84 distinct hashes, no collision with 249 PASS_MESH tuples in uploaded 1.4.0 report. Known failure guards do not validate other combinations.
+Disabled working-UI commands: native view creation, native markers/dimensions, native populated schedule, hole dimensions; red non-clickable notices.
+Full diagnostic retained; no SaveAs/OpenProject/CloseProject in UnifiedDiagnostics.
+Text bounds added using documented ITextObject.BoundRect and Rect double fields.
+New changes: Windows compilation and Renga runtime NOT TESTED. Visual and normative validation NOT TESTED. Prior test is evidence for 1.4.0 only.
+Changed files:
+BUILD.ps1
+README.md
+src/BetaWindow.cs
+src/DeliveryCore.cs
+src/DeliveryWindow.cs
+src/Diagnostics.cs
+src/FullLab.cs
+src/KmdDrawingAutomation.cs
+src/KmdDrawingWindow.cs
+src/KmdWeldGraphics.cs
+src/LabWindow.cs
+src/ModelNodeWindow.cs
+src/Plugin.cs
+src/RengaKMD.Lab.csproj
+src/RengaKMD.Lab.rndesc
+src/StdlConstraints.cs
+src/StdlLibraryCore.cs
+src/StdlLibraryWindow.cs
+src/UiCommands.cs
+src/UnifiedDiagnostics.cs
+src/WorkbenchWindow.cs
+Added:
+QUICKSTART_150.md
+README_WELD_PATCH.txt
+STDL_KNOWN_REJECTS_150.json
+src/ReleaseStatus.cs
+src/StdlKnownFailures.cs

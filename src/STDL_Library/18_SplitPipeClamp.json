@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Разъёмный трубный хомут",
+    "description": "Два полуколец с ушками и отверстиями под стяжные болты.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Inner",
+          "text": "Внутренний диаметр",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Wall",
+          "text": "Радиальная толщина",
+          "type": "Length",
+          "default": 6,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Width",
+          "text": "Ширина вдоль трубы",
+          "type": "Length",
+          "default": 40,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Gap",
+          "text": "Зазор разъёма",
+          "type": "Length",
+          "default": 4,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Ear",
+          "text": "Вылет ушка",
+          "type": "Length",
+          "default": 30,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Hole",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 13,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

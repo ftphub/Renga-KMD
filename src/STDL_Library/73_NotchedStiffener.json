@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Ребро жёсткости с угловыми вырезами",
+    "description": "Ребро жёсткости с угловыми вырезами. ",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 160,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Высота",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 10,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Cut",
+          "text": "Размер выреза",
+          "type": "Length",
+          "default": 20,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Cut2",
+          "text": "Второй вырез",
+          "type": "Length",
+          "default": 15,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

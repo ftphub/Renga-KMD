@@ -14,7 +14,13 @@ internal sealed partial class FullLab
     private readonly HashSet<int> skipIds;
     private readonly double originX,originY;
     private readonly bool includeIfc;
-    internal FullLab(IApplication app,string pluginFolder,HashSet<int> skipIds,double originX=10000,double originY=10000,bool includeIfc=true){this.app=app;this.pluginFolder=pluginFolder;this.skipIds=skipIds;this.originX=originX;this.originY=originY;this.includeIfc=includeIfc;}
+    private readonly string? reportPath;
+    internal bool Fatal => fatal;
+    internal int Failed => failed;
+    internal int Skipped => skipped;
+    internal int Passed => passed;
+    internal int Observed => observed;
+    internal FullLab(IApplication app,string pluginFolder,HashSet<int> skipIds,double originX=10000,double originY=10000,bool includeIfc=true,string? reportPath=null){this.reportPath=reportPath;this.app=app;this.pluginFolder=pluginFolder;this.skipIds=skipIds;this.originX=originX;this.originY=originY;this.includeIfc=includeIfc;}
     private IProject p = null!;
     private IModel m = null!;
     private int level, plate, column, beam, hole, beamHole, assemblyPlate, assemblyInstance;
@@ -28,8 +34,8 @@ internal sealed partial class FullLab
     private bool hadObjects;
     private readonly HashSet<int> nativeIds=new();
     private bool fatal;
-    internal const int TestCount=194;
-    private static readonly HashSet<int> DeferredTests=[40,41,42,43,44,45,46,47,48,49,50,51,56,57];
+    internal const int TestCount=253;
+    private static readonly HashSet<int> DeferredTests=[56,57];
     private readonly Dictionary<string,int> numberingFixtures=new();
     private FastenerCore? stdl;private List<FastenerCore.Template>? rstTemplates;
     private readonly Dictionary<string,FastenerCore.Made> rstMade=new();
@@ -75,7 +81,7 @@ internal sealed partial class FullLab
     }
     private void ExecuteTest(int testId,string title,Func<string> run,bool observation=false)
     {
-        if(fatal || DeferredTests.Contains(testId) || skipIds.Contains(testId)){ skipped++; string why=fatal?"предыдущий Rollback не удался":DeferredTests.Contains(testId)?"отложено по согласованному объёму: чертежи, размеры, подрезки":"исключено пользователем"; Line($"{testId:D2} SKIP {title}: {why}");Result(testId,title,"SKIP",why); return; }
+        if(fatal || DeferredTests.Contains(testId) || skipIds.Contains(testId)){ skipped++; string why=fatal?"предыдущий Rollback не удался":DeferredTests.Contains(testId)?"отложено по согласованному объёму: ассоциативные размеры, подрезки":"исключено пользователем"; Line($"{testId:D2} SKIP {title}: {why}");Result(testId,title,"SKIP",why); return; }
         Line($"\n{testId:D2} START {title}");
         try { var result=run(); if(observation) observed++; else passed++; Line($"  {(observation?"OBSERVE":"PASS")} {result}"); Result(testId,title,observation?"OBSERVE":"PASS",result); }
         catch(Skip ex){skipped++; Line("  SKIP "+ex.Message);Result(testId,title,"SKIP",ex.Message);}
@@ -130,8 +136,8 @@ internal sealed partial class FullLab
     public string Run()
     {
         // Create the report before preflight, so even a rejected run produces a ZIP.
-        dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RengaKMD.Lab","reports",DateTime.Now.ToString("yyyyMMdd_HHmmss")+"_"+Guid.NewGuid().ToString("N")[..6]);Directory.CreateDirectory(dir);
-        Line($"Renga KMD 1.0.3 PRECHECK; {DateTime.Now:O}\n{app.ProductName} {app.VersionS}");
+        dir=reportPath??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RengaKMD.Lab","reports",DateTime.Now.ToString("yyyyMMdd_HHmmss")+"_"+Guid.NewGuid().ToString("N")[..6]);Directory.CreateDirectory(dir);
+        Line($"Renga KMD 1.5.0 PRECHECK; {DateTime.Now:O}\n{app.ProductName} {app.VersionS}");
         try
         {
             bool hasProject=app.HasProject();Line($"HasProject={hasProject}");
@@ -151,13 +157,13 @@ internal sealed partial class FullLab
         var objects=m.GetObjects();foreach(int id in objects.GetIds()){var o=objects.GetById(id);if(o==null)continue;initialObjects.Add(o.UniqueId);if(o.ObjectType==EntityTypes.Level){if(level==0)level=id;}else hadObjects=true;}
         Line("Reference GUIDs (исходные): "+string.Join("; ",ReferenceGuids.Select(g=>g+"="+(initialObjects.Contains(g)?"FOUND":"MISSING"))));
         try{Line("Файл проекта: "+(p.HasFile()?Path.GetFileName(p.FilePath):"несохранённый"));}catch(Exception ex){Line("Имя файла недоступно: "+ex.Message);}
-        if(!ReferenceGuids.All(initialObjects.Contains))Line("REFERENCE WARNING: отсутствуют исходные GUID эталона; проверка альтернативных пластин возможна только при совпадении размеров и последующей проверке геометрии. Нативные эталонные проверки будут пропущены; болтовые узлы используют автоматическую STDL-пластину.");
+        if(!ReferenceGuids.All(initialObjects.Contains))Line("REFERENCE WARNING: отсутствуют исходные GUID эталона; пользовательские пластины не подменяют эталон. Нативные эталонные проверки будут пропущены; болтовые узлы используют автоматическую STDL-пластину.");
         foreach(int aid in p.Assemblies.GetIds())initialAssemblies.Add(aid);
         hadObjects=hadObjects||p.Drawings2.Count>0||p.Assemblies.Count>0||p.Schedules.Count>0;
         level=new NativeCore(app).Level(p);
         Need(level>0,"Нет уровня");
         tag=NativeCore.Tag()+"-LAB";
-        Line($"Renga KMD Lab 1.0.3 RC AUTO TEST\nПроверок запланировано: {TestCount}; IFC всей модели: {includeIfc}\nИсключённые тесты: {string.Join(", ",skipIds.OrderBy(x=>x))}\n{app.ProductName} {app.VersionS}\n{DateTime.Now:O}\nКаталог: {dir}\nЗона теста: X={N(originX)}, Y={N(originY)} мм, уровень ID={level}\nТЕСТОВЫЙ ПРОЕКТ. НЕ ДЛЯ ИЗГОТОВЛЕНИЯ. Размеры условные.\nPASS = проверено чтение/результат операции; OBSERVE = данные для ручной оценки; SKIP = ограничение, отложено по согласованному объёму или нет зависимости.\nЕсли Renga аварийно завершится, последняя запись START покажет точку сбоя.");
+        Line($"Renga KMD Lab 1.5.0 PRE-RELEASE AUTO TEST\nПроверок запланировано: {TestCount}; IFC всей модели: {includeIfc}\nИсключённые тесты: {string.Join(", ",skipIds.OrderBy(x=>x))}\n{app.ProductName} {app.VersionS}\n{DateTime.Now:O}\nКаталог: {dir}\nЗона теста: X={N(originX)}, Y={N(originY)} мм, уровень ID={level}\nТЕСТОВЫЙ ПРОЕКТ. НЕ ДЛЯ ИЗГОТОВЛЕНИЯ. Размеры условные.\nPASS = проверено чтение/результат операции; OBSERVE = данные для ручной оценки; SKIP = ограничение, отложено по согласованному объёму или нет зависимости.\nЕсли Renga аварийно завершится, последняя запись START покажет точку сбоя.");
         Test("Каталоги профилей, пластин и отверстий",()=>"Profiles:\n"+Catalog(p.Profiles)+"PlateStyles:\n"+Catalog(p.PlateStyles)+"HoleStyles:\n"+Catalog(p.HoleStyles),true);
         Test("Создание материала и плотность",()=>{int id=0;Tx(()=>{var e=NewEntity(p.Materials,EntityTypes.Material,tag+"-steel");id=e.Id;D(PC(e),Parameters.MassDensity,7850);});var r=Ent(p.Materials,id);EQ(Param(PC(r),Parameters.MassDensity).GetDoubleValue(),7850,"Плотность");material=id;return Info(r);});
         Test("Встроенный прямоугольный профиль",()=>{profile=NativeCore.ProfileId(p,NativeCore.Rectangle);return Info(Ent(p.Profiles,profile));});
@@ -203,7 +209,7 @@ internal sealed partial class FullLab
         Test("Вид резервного STEP-болта",()=>{Require(imported.ContainsKey("bolt_M24_simplified"),"Нет импортированного болта");return View(tag+"-E7",2,220,50);},true);
         Test("Вид отправочной сборки",()=>{Require(assemblyInstance>0,"Нет экземпляра сборки");var pc=Obj(m,assemblyInstance).GetParameters();var mark=Param(pc,Parameters.Mark).GetStringValue();Require(!string.IsNullOrWhiteSpace(mark),"Марка сборки не заполнена");return View(mark,3,40,120);},true);
         Test("Линия чертежа с заданной длиной",()=>{var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.DrawingLine,20,20);id=o.Id;var l=o as IBaseline2DObject??throw new InvalidOperationException("IBaseline2DObject отсутствует");l.SetBaseline(app.Math.CreateLineSegment2D(new Point2D{X=20,Y=20},new Point2D{X=100,Y=20}));},dm);EQ(((IBaseline2DObject)Obj(dm,id)).GetBaseline().GetLength(),80,"Длина линии");return Info(Obj(dm,id));});
-        Test("Текст чертежа",()=>{var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.DrawingText,20,15);id=o.Id;var t=o as ITextObject??throw new InvalidOperationException("Нет ITextObject");var doc=t.GetRichTextDocument();var token=new RichTextToken{Text="KMD LAB - NOT FOR FABRICATION",FontFamily="Arial",FontCapSize=3,FontColor=new Renga.Color{Red=0,Green=0,Blue=0,Alpha=255}};if(doc.ParagraphCount==0)doc.AppendParagraph(new[]{token});else{var para=doc.GetParagraph(0);int n=para.TokenCount;para.AppendToken(token);for(int j=0;j<n;j++)para.RemoveToken(0);}},dm);var td=((ITextObject)Obj(dm,id)).GetRichTextDocument();EQ(td.GetParagraph(0).GetToken(0).Text,"KMD LAB - NOT FOR FABRICATION","Текст");return Info(Obj(dm,id));});
+        Test("Текст чертежа",()=>{var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.DrawingText,20,15);id=o.Id;var t=o as ITextObject??throw new InvalidOperationException("Нет ITextObject");var doc=t.GetRichTextDocument();var token=new RichTextToken{Text="KMD LAB - NOT FOR FABRICATION",FontFamily="Arial",FontCapSize=3,FontColor=new Renga.Color{Red=0,Green=0,Blue=0,Alpha=255}};if(doc.ParagraphCount==0)doc.AppendParagraph(new[]{token});else{var para=doc.GetParagraph(0);int n=para.TokenCount;para.AppendToken(token);for(int j=0;j<n;j++)para.RemoveToken(0);}KmdDrawingAutomation.SetTextBounds(t,"KMD LAB - NOT FOR FABRICATION",3);},dm);var td=((ITextObject)Obj(dm,id)).GetRichTextDocument();EQ(td.GetParagraph(0).GetToken(0).Text,"KMD LAB - NOT FOR FABRICATION","Текст");return Info(Obj(dm,id));});
         Test("Создание спецификации",()=>{int id=0;Tx(()=>id=NewEntity(p.Schedules,EntityTypes.Schedule,tag+"-schedule").Id);schedule=id;return Info(Ent(p.Schedules,id))+"\nСоздание сущности, не настройка граф/фильтров";});
         Test("Вставка спецификации на чертёж",()=>{Require(schedule>0,"Нет спецификации");var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.EmbeddedSchedule,160,120);id=o.Id;var q=Param(o.GetParameters(),Parameters.ScheduleId);Require(!q.IsReadOnly,"ScheduleId только чтение; документированный способ привязки не найден");I(o.GetParameters(),Parameters.ScheduleId,schedule);},dm);EQ(Param(Obj(dm,id).GetParameters(),Parameters.ScheduleId).GetIntValue(),schedule,"ScheduleId");return Info(Obj(dm,id));});
         Test("Экспорт PDF",()=>Export("lab.pdf",path=>Drawing().ExportToPdf(path,false)));
@@ -292,9 +298,10 @@ internal sealed partial class FullLab
         Run052();
         Run060();
         Run100();
+        Run110();
         Line("\nЭТАП 2: Моделирование завершено. Формирование актуального mapping → экспорт полной модели → проверки IFC.");
         foreach(var pending in finalIfcTests.OrderBy(x=>x.Id))ExecuteTest(pending.Id,pending.Title,pending.Run,pending.Observation);
-        // Refresh the model inventory after all new 1.0.3 components have been created.
+        // Refresh the model inventory after all new 1.1.0 components have been created.
         try{SnapshotReport();}catch(Exception ex){Line("Итоговая инвентаризация: "+ex.Message);Plugin.Log(ex);}
         var classification=results.GroupBy(x=>x.Category).OrderBy(x=>x.Key).Select(g=>$"{g.Key}={g.Count()}");Line("\nКлассификация: "+string.Join("; ",classification));
         Line($"\nИТОГ: {counter} проверок; PASS={passed}; OBSERVE={observed}; FAIL={failed}; SKIP={skipped}\nPASS относится только к конкретному тесту. OBSERVE: визуальная или независимая проверка ещё нужна.\nПроект не сохранялся; стили/материалы не обязаны отменяться Undo. Закройте без сохранения либо сохраните отдельно как LAB.\nОтчёт, журналы и файлы экспорта упаковываются автоматически.");return report.ToString();
@@ -324,8 +331,8 @@ internal sealed partial class FullLab
         var exact=candidates.SingleOrDefault(o=>o.UniqueId==ReferenceGuids[kind]);if(exact!=null)return exact;
         // If the known object exists but has changed, do not silently substitute another object.
         Need(!initialObjects.Contains(ReferenceGuids[kind]),"Исходный эталон "+ReferenceGuids[kind]+" найден, но габариты изменены/сетка недоступна: "+string.Join("; ",diagnostics));
-        if(candidates.Count==1)return candidates[0];
-        throw new Skip($"{(candidates.Count==0?"Нет":"Несколько кандидатов") } исходной эталонной пластины {x}×{y}×{z}; откройте копию Reference/KMD_reference.rnp. Исходные пластины: "+(diagnostics.Count==0?"нет":string.Join("; ",diagnostics)));
+        // Do not substitute user geometry for a missing fixture.
+        throw new Skip($"{(candidates.Count==0?"Нет":"Несколько кандидатов") } исходной эталонной пластины {x}×{y}×{z}; проверка пропущена; открывать другой проект не требуется. Исходные пластины: "+(diagnostics.Count==0?"нет":string.Join("; ",diagnostics)));
     }
     private string ReferenceCheck(int kind){double x=kind==0?400:kind==1?44:300,y=kind==0?400:kind==1?44:250,z=kind==0?20:kind==1?4:16;var o=Reference(x,y,z);var b=ConnectionCore.MeshBounds(p,o.Id);double expected=kind==0?(400*400-4*Math.PI*13*13)*20:kind==1?Math.PI*(22*22-13*13)*4:(300*250-100*80)*16;EQ(Volume(o),expected/1e9,"Объём эталонного профиля",Math.Max(1e-10,expected/1e9*0.005));
         string evidence="";
@@ -355,7 +362,7 @@ internal sealed partial class FullLab
         Test("Крепёж на пластине: 4 анкера, связь с GUID",()=>{Require(referenceStyle>0&&material>0&&stdl!=null,"Нет эталонного профиля/библиотеки");var o=NativeCore.Plate(p,m,Shift(At(2000,25500,0)),level,referenceStyle,material,20,tag+"-PATTERN-A");anchorPlate=o.Id;return WithSelection(o.Id,()=>{var res=new BoltPatternCore(app,stdl!).Create(true,24,300,70,300,300,false,true,1);Need(res.Items.Count==4&&res.Plate==o.UniqueId,"Неполный комплект");patterns.Add(res);return res.Detail;});});
         Test("Крепёж на пластине: запрет повторной установки",()=>{Require(patternPlate>0&&patterns.Count>0,"Нет созданной группы");return WithSelection(patternPlate,()=>{var before=NativeCore.Snapshot(m);bool reject=false;try{new BoltPatternCore(app,stdl!).Create(false,24,120,70,300,300,true,true,1);}catch(InvalidOperationException ex) when(ex.Message.Contains("уже есть")){reject=true;}Need(reject&&before.OrderBy(x=>x.Key).SequenceEqual(NativeCore.Snapshot(m).OrderBy(x=>x.Key)),"Повторная установка не заблокирована");return "Дублирование блокируется";});});
         Test("Ведомость сборок, крепежа и итоговый IFC",()=>{var c=new ShippingCore(app);var all=c.Inventory();if(shipRoots.Length==3){Need(all.Single(x=>x.Definition==p.Assemblies.GetById(shipLeaf).UniqueId).Occurrences==4,"Неверная ведомость вхождений");}ShippingCore.Export(Path.Combine(dir,"shipping-assemblies.csv"),all);if(stdl!=null&&rstTemplates!=null)FastenerCore.ExportStock(Path.Combine(dir,"fasteners.csv"),stdl.StockList(false));File.WriteAllText(Path.Combine(dir,"fastener-results.json"),System.Text.Json.JsonSerializer.Serialize(new{Components=rstMade,Patterns=patterns},new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));return "Промежуточные ведомости сборок и крепежа, JSON; экспорт всей модели выполняется после завершения моделирования.";},true);
-        Test("Инвентаризация всех новых объектов 1.0.3",()=>{if(stdl!=null)File.WriteAllLines(Path.Combine(dir,"stdl-style-diagnostics.txt"),stdl.Trace,new UTF8Encoding(true));return SnapshotReport()+"\n"+CollectLogs();},true);
+        Test("Инвентаризация всех новых объектов 1.1.0",()=>{if(stdl!=null)File.WriteAllLines(Path.Combine(dir,"stdl-style-diagnostics.txt"),stdl.Trace,new UTF8Encoding(true));return SnapshotReport()+"\n"+CollectLogs();},true);
         Test("Крепёж: отказ для M30 в отверстиях Ø26",()=>RejectPattern(30,300));
         Test("Крепёж: отказ при несовпадении шага отверстий",()=>RejectPattern(24,290));
     }
@@ -455,7 +462,7 @@ internal sealed partial class FullLab
     private string CheckMesh(int id,double w,double d,double h,double tol){var c=p.DataExporter.GetObjects3D();int nv=0,nt=0;double minX=double.PositiveInfinity,minY=minX,minZ=minX,maxX=double.NegativeInfinity,maxY=maxX,maxZ=maxX;for(int i=0;i<c.Count;i++){var o=c.Get(i);if(o.ModelObjectId!=id)continue;for(int j=0;j<o.MeshCount;j++){var mesh=o.GetMesh(j);for(int k=0;k<mesh.GridCount;k++){var g=mesh.GetGrid(k);nv+=g.VertexCount;nt+=g.TriangleCount;for(int v=0;v<g.VertexCount;v++){var pt=g.GetVertex(v);minX=Math.Min(minX,pt.X);minY=Math.Min(minY,pt.Y);minZ=Math.Min(minZ,pt.Z);maxX=Math.Max(maxX,pt.X);maxY=Math.Max(maxY,pt.Y);maxZ=Math.Max(maxZ,pt.Z);}}}}Need(nv>0&&nt>0,"Нет сетки для ID="+id);EQ(maxX-minX,w,"Mesh X",tol);EQ(maxY-minY,d,"Mesh Y",tol);EQ(maxZ-minZ,h,"Mesh Z",tol);return $"Mesh: vertices={nv}, triangles={nt}, XYZ={N(maxX-minX)}×{N(maxY-minY)}×{N(maxZ-minZ)} мм; допуск {tol} мм";}
     private string SnapshotReport(){var sb=new StringBuilder("Новые объекты здания (без исходных):\n");var c=m.GetObjects();foreach(int i in c.GetIds()){var o=c.GetById(i);if(o==null||initialObjects.Contains(o.UniqueId))continue;sb.AppendLine(Info(o)+"; тип="+o.ObjectType);sb.Append(Params(o.GetParameters()));try{sb.AppendLine("NetVolume="+Volume(o).ToString("R",CultureInfo.InvariantCulture));}catch(Exception ex){sb.AppendLine("NetVolume: "+ex.Message);}}
         sb.AppendLine("Новые определения сборок (включая неполные):");foreach(int aid in p.Assemblies.GetIds()){if(initialAssemblies.Contains(aid))continue;var entity=p.Assemblies.GetById(aid);sb.AppendLine(Info(entity));if(entity is IModel model){sb.Append(NativeCore.AssemblyInventory(model));var cc=model.GetObjects();foreach(int i in cc.GetIds()){var o=cc.GetById(i);if(o==null)continue;sb.AppendLine(Info(o));sb.Append(Params(o.GetParameters()));}}}var file=Path.Combine(dir,"renga-objects.txt");File.WriteAllText(file,sb.ToString(),new UTF8Encoding(true));return "Состав, параметры, объёмы и GUID: "+Path.GetFileName(file);}
-    internal string CollectLogs(){var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);var sb=new StringBuilder();foreach(var folder in new[]{"Renga Professional","Renga","Renga Standard"}){var path=Path.Combine(local,"Renga Software",folder,"AecApp.log");CopyLog(path,"Renga-"+folder+"-AecApp.log",sb);}CopyLog(Path.Combine(local,"RengaKMD.Lab","error.log"),"KMD-error.log",sb);var result=sb.ToString();File.WriteAllText(Path.Combine(dir,"log-collection.txt"),result,new UTF8Encoding(true));return result;}
+    internal string CollectLogs(){var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);var sb=new StringBuilder();foreach(var folder in new[]{"Renga Professional","Renga","Renga Standard"}){var path=Path.Combine(local,"Renga Software",folder,"AecApp.log");CopyLog(path,"Renga-"+folder+"-AecApp.log",sb);}CopyLog(Path.Combine(local,"RengaKMD.Lab","error.log"),"KMD-error-full-history.log",sb);var result=sb.ToString();File.WriteAllText(Path.Combine(dir,"log-collection.txt"),result,new UTF8Encoding(true));return result;}
     private void CopyLog(string source,string name,StringBuilder sb){if(!File.Exists(source)){sb.AppendLine("Не найден: "+source);return;}try{using var input=new FileStream(source,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);long length=input.Length;long offset=Math.Max(0,length-4*1024*1024);input.Seek(offset,SeekOrigin.Begin);using var output=File.Create(Path.Combine(dir,name));input.CopyTo(output);sb.AppendLine($"{name}: {length-offset} B, смещение={offset}; исходный журнал может включать прошлые сеансы");}catch(Exception ex){sb.AppendLine($"Не удалось прочитать {source}: {ex.Message}");}}
 
     private Guid WasherProfile(){Require(p.Profiles.ContainsUniqueId(NativeCore.RoundWasher)||p.Profiles.ContainsUniqueId(NativeCore.Washer),"Нет профиля шайбы");return new NativeCore(app).PreferredWasher();}
@@ -490,7 +497,7 @@ internal sealed partial class FullLab
     }
     private string View(string mark,int direction,double x,double y)
     {
-        var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.EmbeddedEntityView,x,y);id=o.Id;var pc=o.GetParameters();Require(!Param(pc,Parameters.ObjectMark).IsReadOnly,"ObjectMark только чтение; документированный способ привязки не найден");S(pc,Parameters.ObjectMark,mark);I(pc,Parameters.ObjectViewDirection,direction);},dm);var r=Obj(dm,id);EQ(Param(r.GetParameters(),Parameters.ObjectMark).GetStringValue(),mark,"Марка");EQ(Param(r.GetParameters(),Parameters.ObjectViewDirection).GetIntValue(),direction,"Направление");return Info(r)+"; HasContent="+(r is IRectBoundedObject b?b.HasContent.ToString():"недоступно")+"; необходим визуальный контроль";
+        var dm=DModel();int id=0;Tx(()=>{var o=New2(dm,EntityTypes.EmbeddedEntityView,x,y);id=o.Id;var pc=o.GetParameters();Require(!Param(pc,Parameters.ObjectMark).IsReadOnly,"ObjectMark только чтение; документированный способ привязки не найден");Require(!Param(pc,Parameters.ObjectViewDirection).IsReadOnly,"ObjectViewDirection только чтение");S(pc,Parameters.ObjectMark,mark);I(pc,Parameters.ObjectViewDirection,direction);},dm);var r=Obj(dm,id);EQ(Param(r.GetParameters(),Parameters.ObjectMark).GetStringValue(),mark,"Марка");EQ(Param(r.GetParameters(),Parameters.ObjectViewDirection).GetIntValue(),direction,"Направление");return Info(r)+"; HasContent="+(r is IRectBoundedObject b?b.HasContent.ToString():"недоступно")+"; необходим визуальный контроль";
     }
     private string Export(string name,Func<string,int> call){var path=Path.Combine(dir,name);var rc=call(path);Need(rc==0,"Код="+rc);Need(File.Exists(path)&&new FileInfo(path).Length>0,"Файл отсутствует/пуст");return name+"; "+new FileInfo(path).Length+" B";}
     public string MakeZip(){Need(Directory.Exists(dir),"Нет отчёта FULL LAB");var zip=dir+"_"+Guid.NewGuid().ToString("N")[..6]+".zip";ZipFile.CreateFromDirectory(dir,zip,CompressionLevel.Optimal,false);return zip;}

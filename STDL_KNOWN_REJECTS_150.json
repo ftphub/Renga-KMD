@@ -1,0 +1,1618 @@
+[
+  {
+    "Template": "LIB_14_RectTubeFlange",
+    "Number": 14,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "220",
+      "Dimensions.Thickness": "16",
+      "Dimensions.OuterRadius": "12",
+      "Dimensions.BoreWidth": "140",
+      "Dimensions.BoreHeight": "100",
+      "Dimensions.BoreRadius": "10",
+      "Holes.NX": "2",
+      "Holes.NY": "2",
+      "Holes.Mode": "Step",
+      "Holes.StepX": "210",
+      "Holes.StepY": "170",
+      "Holes.Left": "40",
+      "Holes.Right": "40",
+      "Holes.Bottom": "40",
+      "Holes.Top": "40",
+      "Holes.OffsetX": "0",
+      "Holes.OffsetY": "0",
+      "Holes.Diameter": "22"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100899"
+  },
+  {
+    "Template": "LIB_15_HingePin",
+    "Number": 15,
+    "Scenario": "MIN:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "0.1",
+      "Dimensions.Length": "100",
+      "Dimensions.HeadDiameter": "40",
+      "Dimensions.HeadThickness": "8",
+      "Dimensions.Grip": "75",
+      "Components.Head": "True",
+      "Components.Washer": "True",
+      "Components.WasherOD": "44",
+      "Components.WasherID": "25",
+      "Components.WasherT": "4",
+      "Components.Keeper": "True",
+      "Components.KeeperDiameter": "5",
+      "Components.KeeperLength": "42",
+      "Components.EndOffset": "8"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100901"
+  },
+  {
+    "Template": "LIB_15_HingePin",
+    "Number": 15,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "100",
+      "Dimensions.HeadDiameter": "40",
+      "Dimensions.HeadThickness": "8",
+      "Dimensions.Grip": "75",
+      "Components.Head": "True",
+      "Components.Washer": "True",
+      "Components.WasherOD": "44",
+      "Components.WasherID": "25",
+      "Components.WasherT": "4",
+      "Components.Keeper": "True",
+      "Components.KeeperDiameter": "5",
+      "Components.KeeperLength": "42",
+      "Components.EndOffset": "8"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100902"
+  },
+  {
+    "Template": "LIB_16_ThreadedRod",
+    "Number": 16,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "160",
+      "Dimensions.Grip": "80",
+      "Dimensions.BottomFree": "40",
+      "Hardware.NutCount": "1",
+      "Hardware.Washer": "True",
+      "Hardware.Across": "36",
+      "Hardware.NutHeight": "21.5",
+      "Hardware.WasherOD": "44",
+      "Hardware.WasherID": "25",
+      "Hardware.WasherT": "4",
+      "Ends.BottomNuts": "1",
+      "Ends.BottomWasher": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100904"
+  },
+  {
+    "Template": "LIB_17_UBolt",
+    "Number": 17,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Spacing": "100",
+      "Dimensions.Leg": "120",
+      "Dimensions.Free": "35",
+      "Hardware.Plate": "True",
+      "Hardware.PlateWidth": "150",
+      "Hardware.PlateHeight": "45",
+      "Hardware.PlateT": "8",
+      "Hardware.NutCount": "1",
+      "Hardware.Washer": "True",
+      "Hardware.Across": "18",
+      "Hardware.NutHeight": "10.8",
+      "Hardware.WasherOD": "24",
+      "Hardware.WasherID": "13",
+      "Hardware.WasherT": "2.5"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100906"
+  },
+  {
+    "Template": "LIB_18_SplitPipeClamp",
+    "Number": 18,
+    "Scenario": "MIN:Dimensions.Inner",
+    "Parameters": {
+      "Dimensions.Inner": "0.1",
+      "Dimensions.Wall": "6",
+      "Dimensions.Width": "40",
+      "Dimensions.Gap": "4",
+      "Dimensions.Ear": "30",
+      "Dimensions.Hole": "13"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100907"
+  },
+  {
+    "Template": "LIB_19_SaddlePlate",
+    "Number": 19,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "140",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Radius": "55",
+      "Dimensions.Depth": "45",
+      "Dimensions.Offset": "0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100909"
+  },
+  {
+    "Template": "LIB_20_Sleeve",
+    "Number": 20,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Inner": "25",
+      "Dimensions.Length": "60",
+      "Collar.Enabled": "False",
+      "Collar.Diameter": "60",
+      "Collar.Thickness": "8"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100911"
+  },
+  {
+    "Template": "LIB_21_Clevis",
+    "Number": 21,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "100",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Gap": "32",
+      "Dimensions.Base": "20",
+      "Dimensions.Hole": "25",
+      "Dimensions.EndOffset": "32",
+      "Shank.Enabled": "True",
+      "Shank.Diameter": "30",
+      "Shank.Length": "65"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100913"
+  },
+  {
+    "Template": "LIB_22_Lug",
+    "Number": 22,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "0.1",
+      "Dimensions.Stem": "80",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Hole": "25"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100915"
+  },
+  {
+    "Template": "LIB_22_Lug",
+    "Number": 22,
+    "Scenario": "MAX:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "10000",
+      "Dimensions.Stem": "80",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Hole": "25"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100916"
+  },
+  {
+    "Template": "LIB_23_Turnbuckle",
+    "Number": 23,
+    "Scenario": "MIN:Dimensions.BodyOD",
+    "Parameters": {
+      "Dimensions.BodyOD": "0.1",
+      "Dimensions.BodyID": "28",
+      "Dimensions.BodyLength": "150",
+      "Dimensions.Rod": "24",
+      "Dimensions.Extension": "70",
+      "Dimensions.EyeOD": "55",
+      "Dimensions.EyeID": "25",
+      "Dimensions.EyeT": "16"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100917"
+  },
+  {
+    "Template": "LIB_24_TaperWasher",
+    "Number": 24,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "50",
+      "Dimensions.MinT": "4",
+      "Dimensions.MaxT": "9",
+      "Dimensions.Hole": "26"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100919"
+  },
+  {
+    "Template": "LIB_26_ExpansionAnchor",
+    "Number": 26,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Depth": "100",
+      "Dimensions.Projection": "40",
+      "Dimensions.SleeveOD": "22",
+      "Dimensions.SleeveLength": "55",
+      "Dimensions.ConeLength": "15",
+      "Hardware.NutCount": "1",
+      "Hardware.Washer": "True",
+      "Hardware.Across": "24",
+      "Hardware.NutHeight": "14.8",
+      "Hardware.WasherOD": "30",
+      "Hardware.WasherID": "17",
+      "Hardware.WasherT": "3"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100924"
+  },
+  {
+    "Template": "LIB_27_ChemicalAnchor",
+    "Number": 27,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Depth": "200",
+      "Dimensions.Projection": "70",
+      "Dimensions.Bore": "28",
+      "Dimensions.ShowResin": "False",
+      "Hardware.NutCount": "1",
+      "Hardware.Washer": "True",
+      "Hardware.Across": "36",
+      "Hardware.NutHeight": "21.5",
+      "Hardware.WasherOD": "44",
+      "Hardware.WasherID": "25",
+      "Hardware.WasherT": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100926"
+  },
+  {
+    "Template": "LIB_28_ShearStud",
+    "Number": 28,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "100",
+      "Dimensions.HeadOD": "32",
+      "Dimensions.HeadT": "10",
+      "Weld.Enabled": "True",
+      "Weld.Outer": "26",
+      "Weld.Height": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100928"
+  },
+  {
+    "Template": "LIB_32_RoundGridPlate",
+    "Number": 32,
+    "Scenario": "MIN:Dimensions.Diameter",
+    "Parameters": {
+      "Dimensions.Diameter": "0.1",
+      "Dimensions.Thickness": "12",
+      "Holes.NX": "2",
+      "Holes.NY": "2",
+      "Holes.Mode": "Step",
+      "Holes.StepX": "100",
+      "Holes.StepY": "100",
+      "Holes.Left": "40",
+      "Holes.Right": "40",
+      "Holes.Bottom": "40",
+      "Holes.Top": "40",
+      "Holes.OffsetX": "0",
+      "Holes.OffsetY": "0",
+      "Holes.Diameter": "22",
+      "Custom.Mode": "Grid",
+      "Custom.Coordinates": "-50,-50; 50,-50; -50,50; 50,50"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100933"
+  },
+  {
+    "Template": "LIB_33_HighStrengthBolt",
+    "Number": 33,
+    "Scenario": "MIN:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "0.1",
+      "Dimensions.Length": "100",
+      "Dimensions.Across": "36",
+      "Dimensions.HeadH": "15",
+      "Dimensions.NutH": "22",
+      "Dimensions.WasherD": "44",
+      "Dimensions.WasherT": "4",
+      "Dimensions.Grip": "40",
+      "Dimensions.HeadWasher": "True",
+      "Dimensions.NutWasher": "True",
+      "Dimensions.Nuts": "1",
+      "Dimensions.Auto": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100935"
+  },
+  {
+    "Template": "LIB_33_HighStrengthBolt",
+    "Number": 33,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "100",
+      "Dimensions.Across": "36",
+      "Dimensions.HeadH": "15",
+      "Dimensions.NutH": "22",
+      "Dimensions.WasherD": "44",
+      "Dimensions.WasherT": "4",
+      "Dimensions.Grip": "40",
+      "Dimensions.HeadWasher": "True",
+      "Dimensions.NutWasher": "True",
+      "Dimensions.Nuts": "1",
+      "Dimensions.Auto": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100936"
+  },
+  {
+    "Template": "LIB_34_CountersunkBolt",
+    "Number": 34,
+    "Scenario": "MIN:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "0.1",
+      "Dimensions.Length": "60",
+      "Dimensions.HeadD": "30",
+      "Dimensions.HeadH": "8",
+      "Dimensions.Socket": "8",
+      "Dimensions.SocketDepth": "4",
+      "Dimensions.Recess": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100937"
+  },
+  {
+    "Template": "LIB_34_CountersunkBolt",
+    "Number": 34,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.HeadD": "30",
+      "Dimensions.HeadH": "8",
+      "Dimensions.Socket": "8",
+      "Dimensions.SocketDepth": "4",
+      "Dimensions.Recess": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100938"
+  },
+  {
+    "Template": "LIB_35_CarriageBolt",
+    "Number": 35,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.HeadD": "32",
+      "Dimensions.HeadH": "8",
+      "Dimensions.Neck": "16",
+      "Dimensions.NeckH": "6"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100940"
+  },
+  {
+    "Template": "LIB_36_CylinderBolt",
+    "Number": 36,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.HeadD": "24",
+      "Dimensions.HeadH": "16",
+      "Dimensions.Socket": "14",
+      "Dimensions.SocketDepth": "8",
+      "Dimensions.Recess": "False"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100942"
+  },
+  {
+    "Template": "LIB_37_FlangeBolt",
+    "Number": 37,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.Across": "24",
+      "Dimensions.HeadH": "10",
+      "Dimensions.FlangeD": "34",
+      "Dimensions.FlangeT": "3"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100944"
+  },
+  {
+    "Template": "LIB_38_SocketBolt",
+    "Number": 38,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.HeadD": "24",
+      "Dimensions.HeadH": "16",
+      "Dimensions.Socket": "14",
+      "Dimensions.SocketDepth": "8",
+      "Dimensions.Recess": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100946"
+  },
+  {
+    "Template": "LIB_39_EyeBolt",
+    "Number": 39,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "40",
+      "Dimensions.Outer": "48",
+      "Dimensions.Bore": "28",
+      "Dimensions.Thickness": "12",
+      "Dimensions.BodyD": "28",
+      "Dimensions.HeadH": "10"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100948"
+  },
+  {
+    "Template": "LIB_40_EyeNut",
+    "Number": 40,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "40",
+      "Dimensions.Outer": "48",
+      "Dimensions.Bore": "28",
+      "Dimensions.Thickness": "12",
+      "Dimensions.BodyD": "28",
+      "Dimensions.HeadH": "10"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100950"
+  },
+  {
+    "Template": "LIB_41_CouplingNut",
+    "Number": 41,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Across": "24",
+      "Dimensions.Height": "48"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100952"
+  },
+  {
+    "Template": "LIB_42_LockNut",
+    "Number": 42,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Across": "24",
+      "Dimensions.Height": "20",
+      "Dimensions.LockH": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100954"
+  },
+  {
+    "Template": "LIB_43_CastleNut",
+    "Number": 43,
+    "Scenario": "MIN:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "0.1",
+      "Dimensions.Across": "24",
+      "Dimensions.Height": "24",
+      "Dimensions.SlotW": "4",
+      "Dimensions.SlotH": "6"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100955"
+  },
+  {
+    "Template": "LIB_43_CastleNut",
+    "Number": 43,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Across": "24",
+      "Dimensions.Height": "24",
+      "Dimensions.SlotW": "4",
+      "Dimensions.SlotH": "6"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100956"
+  },
+  {
+    "Template": "LIB_44_CapNut",
+    "Number": 44,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Across": "24",
+      "Dimensions.Height": "24",
+      "Dimensions.HeadH": "8"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100958"
+  },
+  {
+    "Template": "LIB_45_SpringWasher",
+    "Number": 45,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "17",
+      "Dimensions.Thickness": "3",
+      "Dimensions.Angle": "15",
+      "Dimensions.Rise": "2"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100959"
+  },
+  {
+    "Template": "LIB_46_WideWasher",
+    "Number": 46,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "17",
+      "Dimensions.Thickness": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100961"
+  },
+  {
+    "Template": "LIB_47_SquareWasher",
+    "Number": 47,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "50",
+      "Dimensions.Bore": "17",
+      "Dimensions.Thickness": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100963"
+  },
+  {
+    "Template": "LIB_48_TabWasher",
+    "Number": 48,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "17",
+      "Dimensions.Thickness": "2",
+      "Dimensions.TabL": "10",
+      "Dimensions.TabW": "6",
+      "Dimensions.Tabs": "4"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100965"
+  },
+  {
+    "Template": "LIB_49_CotterPin",
+    "Number": 49,
+    "Scenario": "MAX:Dimensions.Wire",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Wire": "10000",
+      "Dimensions.Length": "35",
+      "Dimensions.Radius": "4",
+      "Dimensions.Separation": "5"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100968"
+  },
+  {
+    "Template": "LIB_50_RetainingRing",
+    "Number": 50,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "35",
+      "Dimensions.Thickness": "2",
+      "Dimensions.Angle": "30"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100969"
+  },
+  {
+    "Template": "LIB_51_Rivet",
+    "Number": 51,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "30",
+      "Dimensions.HeadD": "18",
+      "Dimensions.HeadH": "5",
+      "Dimensions.EndD": "15",
+      "Dimensions.EndH": "4",
+      "Dimensions.Closed": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100972"
+  },
+  {
+    "Template": "LIB_52_DrillScrew",
+    "Number": 52,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "40",
+      "Dimensions.HeadD": "12",
+      "Dimensions.HeadH": "5",
+      "Dimensions.Tip": "8",
+      "Dimensions.Socket": "5",
+      "Dimensions.SocketDepth": "2",
+      "Dimensions.Recess": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100974"
+  },
+  {
+    "Template": "LIB_53_AnchorCage",
+    "Number": 53,
+    "Scenario": "MIN:Dimensions.PlateW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.PlateW": "0.1",
+      "Dimensions.PlateH": "220",
+      "Dimensions.PlateT": "12",
+      "Dimensions.RodD": "24",
+      "Dimensions.RodL": "300",
+      "Dimensions.Projection": "60",
+      "Dimensions.Across": "36",
+      "Dimensions.NutH": "20",
+      "Dimensions.WasherD": "44",
+      "Dimensions.WasherT": "4",
+      "Dimensions.Hardware": "True",
+      "Dimensions.LowerPlate": "True",
+      "Anchors.NX": "2",
+      "Anchors.NY": "2",
+      "Anchors.StepX": "140",
+      "Anchors.StepY": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100975"
+  },
+  {
+    "Template": "LIB_54_AnchorTemplate",
+    "Number": 54,
+    "Scenario": "MIN:Dimensions.PlateW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.PlateW": "0.1",
+      "Dimensions.PlateH": "220",
+      "Dimensions.PlateT": "12",
+      "Dimensions.RodD": "24",
+      "Anchors.NX": "2",
+      "Anchors.NY": "2",
+      "Anchors.StepX": "140",
+      "Anchors.StepY": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100977"
+  },
+  {
+    "Template": "LIB_55_EmbedStraight",
+    "Number": 55,
+    "Scenario": "MIN:Dimensions.PlateW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.PlateW": "0.1",
+      "Dimensions.PlateH": "220",
+      "Dimensions.PlateT": "12",
+      "Dimensions.RodD": "24",
+      "Dimensions.RodL": "300",
+      "Anchors.NX": "2",
+      "Anchors.NY": "2",
+      "Anchors.StepX": "140",
+      "Anchors.StepY": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100979"
+  },
+  {
+    "Template": "LIB_56_EmbedInclined",
+    "Number": 56,
+    "Scenario": "MIN:Dimensions.PlateW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.PlateW": "0.1",
+      "Dimensions.PlateH": "220",
+      "Dimensions.PlateT": "12",
+      "Dimensions.RodD": "24",
+      "Dimensions.RodL": "300",
+      "Dimensions.Angle": "15",
+      "Anchors.NX": "2",
+      "Anchors.NY": "2",
+      "Anchors.StepX": "140",
+      "Anchors.StepY": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100981"
+  },
+  {
+    "Template": "LIB_57_EmbedBent",
+    "Number": 57,
+    "Scenario": "MIN:Dimensions.PlateW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.PlateW": "0.1",
+      "Dimensions.PlateH": "220",
+      "Dimensions.PlateT": "12",
+      "Dimensions.RodD": "24",
+      "Dimensions.RodL": "300",
+      "Dimensions.Foot": "55",
+      "Dimensions.Radius": "36",
+      "Anchors.NX": "2",
+      "Anchors.NY": "2",
+      "Anchors.StepX": "140",
+      "Anchors.StepY": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100983"
+  },
+  {
+    "Template": "LIB_58_SleevedAnchor",
+    "Number": 58,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "400",
+      "Dimensions.SleeveD": "45",
+      "Dimensions.Bore": "30",
+      "Dimensions.SleeveL": "180",
+      "Dimensions.Projection": "60",
+      "Dimensions.Across": "36",
+      "Dimensions.NutH": "20"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100986"
+  },
+  {
+    "Template": "LIB_59_CoupledAnchor",
+    "Number": 59,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "400",
+      "Dimensions.Projection": "70",
+      "Dimensions.CouplingD": "48",
+      "Dimensions.CouplingL": "80",
+      "Dimensions.Across": "36",
+      "Dimensions.NutH": "20",
+      "Dimensions.PlateW": "80",
+      "Dimensions.PlateT": "12"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100988"
+  },
+  {
+    "Template": "LIB_60_RemovableAnchor",
+    "Number": 60,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "400",
+      "Dimensions.Projection": "70",
+      "Dimensions.CouplingD": "48",
+      "Dimensions.CouplingL": "80",
+      "Dimensions.Across": "36",
+      "Dimensions.NutH": "20",
+      "Dimensions.PlateW": "80",
+      "Dimensions.PlateT": "12"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100990"
+  },
+  {
+    "Template": "LIB_61_AnchorChannel",
+    "Number": 61,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "34",
+      "Dimensions.Thickness": "4",
+      "Dimensions.Gap": "22",
+      "Dimensions.Length": "300",
+      "Dimensions.AnchorD": "12",
+      "Dimensions.AnchorL": "75",
+      "Dimensions.AnchorPitch": "100",
+      "Dimensions.AnchorCount": "3"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100991"
+  },
+  {
+    "Template": "LIB_62_TSlotBolt",
+    "Number": 62,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Length": "60",
+      "Dimensions.Width": "35",
+      "Dimensions.Height": "20",
+      "Dimensions.HeadH": "8",
+      "Dimensions.Across": "24",
+      "Dimensions.NutH": "14",
+      "Dimensions.Nut": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100994"
+  },
+  {
+    "Template": "LIB_63_ShearKey",
+    "Number": 63,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Length": "150",
+      "Dimensions.Height": "100",
+      "Dimensions.Web": "12",
+      "Dimensions.Flange": "16",
+      "Dimensions.Tee": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=100995"
+  },
+  {
+    "Template": "LIB_66_BentL",
+    "Number": 66,
+    "Scenario": "MAX:Dimensions.Thickness",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Thickness": "10000",
+      "Dimensions.Radius": "10",
+      "Dimensions.Length": "200",
+      "Dimensions.L1": "70",
+      "Dimensions.L2": "100"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101002"
+  },
+  {
+    "Template": "LIB_67_BentU",
+    "Number": 67,
+    "Scenario": "MAX:Dimensions.Thickness",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Thickness": "10000",
+      "Dimensions.Radius": "10",
+      "Dimensions.Length": "200",
+      "Dimensions.L1": "70",
+      "Dimensions.L2": "100",
+      "Dimensions.L3": "60"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101004"
+  },
+  {
+    "Template": "LIB_68_BentZ",
+    "Number": 68,
+    "Scenario": "MAX:Dimensions.Thickness",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Thickness": "10000",
+      "Dimensions.Radius": "10",
+      "Dimensions.Length": "200",
+      "Dimensions.L1": "70",
+      "Dimensions.L2": "100",
+      "Dimensions.L3": "60"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101006"
+  },
+  {
+    "Template": "LIB_69_MultiBent",
+    "Number": 69,
+    "Scenario": "MAX:Dimensions.Thickness",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Thickness": "10000",
+      "Dimensions.Radius": "10",
+      "Dimensions.Length": "200",
+      "Dimensions.Path": "0,60;0,0;90,0;90,60;150,60"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101008"
+  },
+  {
+    "Template": "LIB_71_RingDiaphragm",
+    "Number": 71,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "140",
+      "Dimensions.Thickness": "12"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101011"
+  },
+  {
+    "Template": "LIB_72_HalfRing",
+    "Number": 72,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "140",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Angle": "180"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101013"
+  },
+  {
+    "Template": "LIB_73_NotchedStiffener",
+    "Number": 73,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "120",
+      "Dimensions.Thickness": "10",
+      "Dimensions.Cut": "20",
+      "Dimensions.Cut2": "15"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101015"
+  },
+  {
+    "Template": "LIB_75_CutDiaphragm",
+    "Number": 75,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "200",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Cutout": "-50,-40;50,-40;70,0;50,40;-50,40;-70,0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101019"
+  },
+  {
+    "Template": "LIB_77_ShimWithHoles",
+    "Number": 77,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "120",
+      "Dimensions.Thickness": "3",
+      "Holes.NX": "2",
+      "Holes.NY": "2",
+      "Holes.StepX": "80",
+      "Holes.StepY": "60",
+      "Holes.OffsetX": "0",
+      "Holes.OffsetY": "0",
+      "Holes.Hole": "22"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101023"
+  },
+  {
+    "Template": "LIB_78_HorseshoeShim",
+    "Number": 78,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "100",
+      "Dimensions.Thickness": "4",
+      "Dimensions.Bore": "28",
+      "Dimensions.SlotW": "30"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101025"
+  },
+  {
+    "Template": "LIB_79_ShimPack",
+    "Number": 79,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "120",
+      "Dimensions.Thickness": "3",
+      "Dimensions.Count": "4",
+      "Dimensions.Gap": "0",
+      "Holes.NX": "2",
+      "Holes.NY": "2",
+      "Holes.StepX": "80",
+      "Holes.StepY": "60",
+      "Holes.OffsetX": "0",
+      "Holes.OffsetY": "0",
+      "Holes.Hole": "22"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101027"
+  },
+  {
+    "Template": "LIB_80_WeldedTee",
+    "Number": 80,
+    "Scenario": "MIN:Dimensions.Height",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Height": "0.1",
+      "Dimensions.Width": "100",
+      "Dimensions.Length": "250",
+      "Dimensions.Web": "8",
+      "Dimensions.Flange": "12",
+      "Holes.Count": "3",
+      "Holes.Pitch": "65",
+      "Holes.Hole": "22",
+      "Holes.Offset": "0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101029"
+  },
+  {
+    "Template": "LIB_81_PerforatedChannel",
+    "Number": 81,
+    "Scenario": "MIN:Dimensions.Height",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Height": "0.1",
+      "Dimensions.Width": "100",
+      "Dimensions.Length": "250",
+      "Dimensions.Web": "8",
+      "Dimensions.Flange": "12",
+      "Holes.Count": "3",
+      "Holes.Pitch": "65",
+      "Holes.Hole": "22",
+      "Holes.Offset": "0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101031"
+  },
+  {
+    "Template": "LIB_82_PerforatedI",
+    "Number": 82,
+    "Scenario": "MIN:Dimensions.Height",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Height": "0.1",
+      "Dimensions.Width": "100",
+      "Dimensions.Length": "250",
+      "Dimensions.Web": "8",
+      "Dimensions.Flange": "12",
+      "Holes.Count": "3",
+      "Holes.Pitch": "65",
+      "Holes.Hole": "22",
+      "Holes.Offset": "0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101033"
+  },
+  {
+    "Template": "LIB_83_AdjustableBracket",
+    "Number": 83,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.L1": "120",
+      "Dimensions.L2": "100",
+      "Dimensions.Thickness": "8",
+      "Dimensions.Hole": "20",
+      "Dimensions.Angle": "90"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101035"
+  },
+  {
+    "Template": "LIB_86_GrooveV",
+    "Number": 86,
+    "Scenario": "MAX:Dimensions.Root",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Root": "10000",
+      "Dimensions.Top": "14",
+      "Dimensions.Depth": "12",
+      "Dimensions.Length": "120",
+      "Dimensions.Shape": "V",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101042"
+  },
+  {
+    "Template": "LIB_87_GrooveX",
+    "Number": 87,
+    "Scenario": "MAX:Dimensions.Root",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Root": "10000",
+      "Dimensions.Top": "14",
+      "Dimensions.Depth": "12",
+      "Dimensions.Length": "120",
+      "Dimensions.Shape": "X",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101044"
+  },
+  {
+    "Template": "LIB_88_GrooveK",
+    "Number": 88,
+    "Scenario": "MAX:Dimensions.Root",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Root": "10000",
+      "Dimensions.Top": "14",
+      "Dimensions.Depth": "12",
+      "Dimensions.Length": "120",
+      "Dimensions.Shape": "K",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101046"
+  },
+  {
+    "Template": "LIB_89_GrooveU",
+    "Number": 89,
+    "Scenario": "MAX:Dimensions.Root",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Root": "10000",
+      "Dimensions.Top": "14",
+      "Dimensions.Depth": "12",
+      "Dimensions.Length": "120",
+      "Dimensions.Shape": "U",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101048"
+  },
+  {
+    "Template": "LIB_91_SpotWeld",
+    "Number": 91,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Depth": "3",
+      "Dimensions.Pitch": "50",
+      "Dimensions.Count": "3",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101052"
+  },
+  {
+    "Template": "LIB_92_PlugWeld",
+    "Number": 92,
+    "Scenario": "MAX:Dimensions.Diameter",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Diameter": "10000",
+      "Dimensions.Depth": "8",
+      "Dimensions.Pitch": "50",
+      "Dimensions.Count": "3",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101054"
+  },
+  {
+    "Template": "LIB_93_SlotWeld",
+    "Number": 93,
+    "Scenario": "MIN:Dimensions.Length",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Length": "0.1",
+      "Dimensions.Diameter": "12",
+      "Dimensions.Depth": "8",
+      "Dimensions.Pitch": "65",
+      "Dimensions.Count": "2",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101055"
+  },
+  {
+    "Template": "LIB_93_SlotWeld",
+    "Number": 93,
+    "Scenario": "MAX:Dimensions.Length",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Length": "10000",
+      "Dimensions.Diameter": "12",
+      "Dimensions.Depth": "8",
+      "Dimensions.Pitch": "65",
+      "Dimensions.Count": "2",
+      "Weld.Execution": "Shop",
+      "Weld.Sides": "One",
+      "Weld.Standard": "—",
+      "Weld.PartA": "—",
+      "Weld.PartB": "—",
+      "Weld.Process": "—"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101056"
+  },
+  {
+    "Template": "LIB_95_LiftingLug",
+    "Number": 95,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Height": "140",
+      "Dimensions.Thickness": "16",
+      "Dimensions.Bore": "36",
+      "Dimensions.Offset": "25"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101059"
+  },
+  {
+    "Template": "LIB_95_LiftingLug",
+    "Number": 95,
+    "Scenario": "MAX:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "10000",
+      "Dimensions.Height": "140",
+      "Dimensions.Thickness": "16",
+      "Dimensions.Bore": "36",
+      "Dimensions.Offset": "25"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101060"
+  },
+  {
+    "Template": "LIB_96_LiftingBeam",
+    "Number": 96,
+    "Scenario": "MIN:Dimensions.Length",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Length": "0.1",
+      "Dimensions.Width": "150",
+      "Dimensions.Height": "220",
+      "Dimensions.Web": "10",
+      "Dimensions.Flange": "16",
+      "Dimensions.PlateT": "20",
+      "Dimensions.Bore": "45",
+      "Dimensions.Offset": "100"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101061"
+  },
+  {
+    "Template": "LIB_98_SlidingSupport",
+    "Number": 98,
+    "Scenario": "MIN:Dimensions.BaseW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.BaseW": "0.1",
+      "Dimensions.BaseL": "300",
+      "Dimensions.BaseT": "16",
+      "Dimensions.Width": "130",
+      "Dimensions.Length": "180",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Travel": "30",
+      "Dimensions.Offset": "0"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101065"
+  },
+  {
+    "Template": "LIB_99_SupportRoller",
+    "Number": 99,
+    "Scenario": "MIN:Dimensions.RollD",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.RollD": "0.1",
+      "Dimensions.RollL": "100",
+      "Dimensions.PinD": "25",
+      "Dimensions.PinL": "140"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101067"
+  },
+  {
+    "Template": "LIB_100_BeamClamp",
+    "Number": 100,
+    "Scenario": "MIN:Dimensions.Width",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Width": "0.1",
+      "Dimensions.Length": "100",
+      "Dimensions.Height": "45",
+      "Dimensions.Thickness": "12",
+      "Dimensions.Gap": "20",
+      "Dimensions.Diameter": "16",
+      "Dimensions.Across": "24",
+      "Dimensions.NutH": "13"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101069"
+  },
+  {
+    "Template": "LIB_101_SphericalWashers",
+    "Number": 101,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "25",
+      "Dimensions.BallR": "35",
+      "Dimensions.LowerT": "10",
+      "Dimensions.UpperT": "10"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101071"
+  },
+  {
+    "Template": "LIB_101_SphericalWashers",
+    "Number": 101,
+    "Scenario": "MAX:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "10000",
+      "Dimensions.Bore": "25",
+      "Dimensions.BallR": "35",
+      "Dimensions.LowerT": "10",
+      "Dimensions.UpperT": "10"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101072"
+  },
+  {
+    "Template": "LIB_102_CrimpCoupling",
+    "Number": 102,
+    "Scenario": "MIN:Dimensions.Outer",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.Outer": "0.1",
+      "Dimensions.Bore": "20",
+      "Dimensions.Length": "80",
+      "Dimensions.Diameter": "20",
+      "Dimensions.Projection": "50",
+      "Dimensions.Rods": "True"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101073"
+  },
+  {
+    "Template": "LIB_104_PipeFoot",
+    "Number": 104,
+    "Scenario": "MIN:Dimensions.BaseW",
+    "Parameters": {
+      "General.Mark": "—",
+      "General.Standard": "—",
+      "General.Grade": "—",
+      "Dimensions.BaseW": "0.1",
+      "Dimensions.BaseL": "180",
+      "Dimensions.BaseT": "12",
+      "Dimensions.Outer": "114",
+      "Dimensions.Bore": "102",
+      "Dimensions.Height": "90",
+      "Dimensions.Open": "False"
+    },
+    "ObservedStatus": "BOUNDARY_FAIL",
+    "Reason": "System.InvalidOperationException: Нет объёмной сетки объекта ID=101077"
+  }
+]

@@ -1,0 +1,16 @@
+name: Предложение по развитию
+description: Предложить улучшение рабочего процесса
+title: '[Предложение] '
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Задача и текущий рабочий процесс
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Желаемый результат и пример
+    validations:
+      required: true

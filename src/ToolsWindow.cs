@@ -26,7 +26,7 @@ internal sealed class ToolsWindow : Window
     {
         this.app=app;this.auditLibrary=auditLibrary;core=new NativeCore(app);fixtures=Path.Combine(pluginFolder,"Fixtures");if(!Directory.Exists(fixtures))fixtures=Path.Combine(AppContext.BaseDirectory,"Fixtures");
         library=auditLibrary??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RengaKMD.Lab","Library");Directory.CreateDirectory(library);
-        Title="Renga KMD · Native Metal Core 1.0.3 / библиотека";Width=700;Height=690;MaxHeight=SystemParameters.WorkArea.Height;MinWidth=550;MinHeight=500;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+        Title="Renga KMD · Native Metal Core 1.3.0 / библиотека";Width=700;Height=690;MaxHeight=SystemParameters.WorkArea.Height;MinWidth=550;MinHeight=500;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         var root=new DockPanel{Margin=new Thickness(14)};Content=root;var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
         top.Children.Add(new TextBlock{Text="КМД · Инструменты моделирования",FontSize=22,FontWeight=FontWeights.SemiBold});
         top.Children.Add(new TextBlock{Text="Координаты вставки в модели здания, мм (глобальные). Проверьте свободное место.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,8,0,4)});

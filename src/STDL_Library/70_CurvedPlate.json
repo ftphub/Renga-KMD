@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Криволинейная пластина",
+    "description": "Криволинейная пластина. Цилиндрический сектор, внутренний радиус; хорды до 5°.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Radius",
+          "text": "Радиус",
+          "type": "Length",
+          "default": 150,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 8,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 180,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Angle",
+          "text": "Угол дуги, град.",
+          "type": "Real",
+          "default": 90,
+          "min": 1,
+          "max": 359
+        },
+        {
+          "name": "Start",
+          "text": "Начальный угол, град.",
+          "type": "Real",
+          "default": 0,
+          "min": -360,
+          "max": 360
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

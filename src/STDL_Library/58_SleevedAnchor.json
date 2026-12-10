@@ -1,0 +1,111 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Анкер с защитной гильзой",
+    "description": "Анкер с защитной гильзой. ",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Диаметр стержня",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 400,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SleeveD",
+          "text": "Диаметр гильзы",
+          "type": "Length",
+          "default": 45,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Bore",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 30,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SleeveL",
+          "text": "Длина гильзы",
+          "type": "Length",
+          "default": 180,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Projection",
+          "text": "Выступ",
+          "type": "Length",
+          "default": 60,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Across",
+          "text": "Размер под ключ",
+          "type": "Length",
+          "default": 36,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "NutH",
+          "text": "Высота гайки",
+          "type": "Length",
+          "default": 20,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

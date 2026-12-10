@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Шов угловой",
+    "description": "Условная призма треугольного сечения. Локальная ось Z вдоль шва.",
+    "version": "0.1.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры",
+      "params": [
+        {
+          "name": "Leg",
+          "text": "Катет K",
+          "type": "Length",
+          "default": 6,
+          "min": 0.5,
+          "max": 100
+        },
+        {
+          "name": "Length",
+          "text": "Длина L",
+          "type": "Length",
+          "default": 120,
+          "min": 1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

@@ -1,0 +1,42 @@
+-- Renga STDL 1.0; units mm, local origin as documented. No imported geometry.
+local p=Style.GetParameterValues()
+local model=ModelGeometry()
+local eps=0.00001
+local function check(ok,msg) if not ok then error(msg) end end
+local function add(s) model:AddSolid(s) end
+local function cyl(d,h,x,y,z)
+  check(d>0 and h>0,'Cylinder dimensions must be positive')
+  return CreateRightCircularCylinder(d/2,h):Shift(x or 0,y or 0,z or 0)
+end
+local function poly(q,t,z)
+  local a={} for i,v in ipairs(q) do a[i]=Point2D(v[1],v[2]) end
+  return CreateRightPrism(a,t):Shift(0,0,z or 0)
+end
+local function ring(od,id,t,x,y,z)
+  check(od>id and id>0,'Outer diameter must exceed bore')
+  return Subtract(cyl(od,t,x,y,z),cyl(id,t+2,x,y,(z or 0)-1))
+end
+local function hex(s,t,x,y,z)
+  local q={} for i=0,5 do local a=i*math.pi/3; q[#q+1]={s/math.sqrt(3)*math.cos(a),s/math.sqrt(3)*math.sin(a)} end
+  return poly(q,t,z):Shift(x or 0,y or 0,0)
+end
+local function nut(d,s,t,x,y,z)
+  check(s>d,'Nut across flats must exceed rod diameter')
+  return Subtract(hex(s,t,x,y,z),cyl(d,t+2,x,y,z-1))
+end
+local function stack(d,s,m,wo,wi,wt,n,w,x,y,z,down)
+  local sign=down and -1 or 1
+  local used=0
+  if w then add(ring(wo,wi,wt,x,y,z+(down and -wt or 0))); used=wt end
+  for i=1,n do add(nut(d,s,m,x,y,z+sign*used+(down and -m or 0))); used=used+m end
+  return used
+end
+
+local a,h,e=p.Dimensions,p.Hardware,p.Ends; local d,l,z=a.Diameter,a.Length,a.BottomFree
+check(z+a.Grip<=l,'Grip outside rod'); check(not(h.Washer or e.BottomWasher) or h.WasherID>=d,'Washer bore too small')
+check((e.BottomWasher and h.WasherT or 0)+e.BottomNuts*h.NutHeight<=z and (h.Washer and h.WasherT or 0)+h.NutCount*h.NutHeight<=l-z-a.Grip,'Hardware exceeds rod')
+add(cyl(d,l)); stack(d,h.Across,h.NutHeight,h.WasherOD,h.WasherID,h.WasherT,e.BottomNuts,e.BottomWasher,0,0,z,true)
+stack(d,h.Across,h.NutHeight,h.WasherOD,h.WasherID,h.WasherT,h.NutCount,h.Washer,0,0,z+a.Grip,false)
+
+Style.SetDetailedGeometry(model)
+Style.SetSymbolicGeometry(model)

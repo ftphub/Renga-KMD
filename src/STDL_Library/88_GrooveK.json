@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Стыковой шов с K-образной разделкой",
+    "description": "Стыковой шов с K-образной разделкой. Единый код форм I/V/X/K/U, отдельный RST-предустановка. U — аппроксимация. Представлен металл шва, а не подготовка кромок деталей.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Root",
+          "text": "Ширина корня",
+          "type": "Length",
+          "default": 3,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Top",
+          "text": "Ширина сверху",
+          "type": "Length",
+          "default": 14,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Depth",
+          "text": "Глубина",
+          "type": "Length",
+          "default": 12,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Shape",
+          "text": "Форма разделки",
+          "type": "UserEnum",
+          "default": "K",
+          "items": [
+            {
+              "key": "V",
+              "text": "V-образная"
+            },
+            {
+              "key": "X",
+              "text": "X-образная"
+            },
+            {
+              "key": "K",
+              "text": "K-образная"
+            },
+            {
+              "key": "U",
+              "text": "U-образная"
+            },
+            {
+              "key": "I",
+              "text": "Без разделки"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Weld",
+      "text": "Сведения о сварном соединении",
+      "params": [
+        {
+          "name": "Execution",
+          "text": "Исполнение",
+          "type": "UserEnum",
+          "default": "Shop",
+          "items": [
+            {
+              "key": "Shop",
+              "text": "Заводское"
+            },
+            {
+              "key": "Site",
+              "text": "Монтажное"
+            }
+          ]
+        },
+        {
+          "name": "Sides",
+          "text": "Сторонность (справочно)",
+          "type": "UserEnum",
+          "default": "One",
+          "items": [
+            {
+              "key": "One",
+              "text": "Односторонняя"
+            },
+            {
+              "key": "Both",
+              "text": "Двусторонняя"
+            }
+          ]
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / обозначение",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "PartA",
+          "text": "Марка детали 1",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "PartB",
+          "text": "Марка детали 2",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Process",
+          "text": "Способ сварки",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

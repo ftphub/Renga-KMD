@@ -1,0 +1,23 @@
+{
+  "Name": "LZ-02 \u00B7 \u0422\u043E\u0440\u0446\u0435\u0432\u0430\u044F \u043A\u0440\u0443\u0433\u043B\u0430\u044F \u0437\u0430\u0433\u043B\u0443\u0448\u043A\u0430 X",
+  "Anchor": "\u0422\u043E\u0447\u043A\u0430 XYZ",
+  "Parts": [
+    {
+      "Kind": "\u041A\u0440\u0443\u0433 / \u044D\u043B\u043B\u0438\u043F\u0441",
+      "Name": "\u0417\u0430\u0433\u043B\u0443\u0448\u043A\u0430",
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "Axis": 0,
+      "Width": 400,
+      "Height": 400,
+      "Thickness": 12,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "",
+      "Values": {}
+    }
+  ],
+  "AllowAabbOverlap": false,
+  "CheckExternal": true
+}

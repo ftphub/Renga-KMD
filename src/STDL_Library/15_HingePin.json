@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Шарнирный палец",
+    "description": "Цилиндрический палец с головкой, шайбой и условным фиксатором.",
+    "version": "0.2.0",
+    "author": "Renga STDL Fasteners"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Диаметр пальца",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина от головки",
+          "type": "Length",
+          "default": 100,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadDiameter",
+          "text": "Диаметр головки",
+          "type": "Length",
+          "default": 40,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadThickness",
+          "text": "Толщина головки",
+          "type": "Length",
+          "default": 8,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Grip",
+          "text": "Длина пакета",
+          "type": "Length",
+          "default": 75,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Components",
+      "text": "Комплектация",
+      "params": [
+        {
+          "name": "Head",
+          "text": "Головка",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "Washer",
+          "text": "Шайба",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "WasherOD",
+          "text": "Диаметр шайбы",
+          "type": "Length",
+          "default": 44,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "WasherID",
+          "text": "Отверстие шайбы",
+          "type": "Length",
+          "default": 25,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "WasherT",
+          "text": "Толщина шайбы",
+          "type": "Length",
+          "default": 4,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Keeper",
+          "text": "Условный фиксатор",
+          "type": "Boolean",
+          "default": true
+        },
+        {
+          "name": "KeeperDiameter",
+          "text": "Диаметр фиксатора",
+          "type": "Length",
+          "default": 5,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "KeeperLength",
+          "text": "Длина фиксатора",
+          "type": "Length",
+          "default": 42,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "EndOffset",
+          "text": "Отступ оси фиксатора от торца",
+          "type": "Length",
+          "default": 8,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

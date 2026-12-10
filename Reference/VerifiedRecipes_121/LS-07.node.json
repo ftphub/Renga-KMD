@@ -1,0 +1,166 @@
+{
+  "Name": "LS-07 \u00B7 \u0411\u043E\u043B\u0442\u043E\u0432\u043E\u0439 \u043F\u0430\u043A\u0435\u0442 \u0438\u0437 \u0442\u0440\u0451\u0445 \u043F\u043B\u0430\u0441\u0442\u0438\u043D",
+  "Anchor": "\u0422\u043E\u0447\u043A\u0430 XYZ",
+  "Parts": [
+    {
+      "Kind": "STDL",
+      "Name": "\u041F\u0435\u0440\u0444\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043F\u043B\u0430\u0441\u0442\u0438\u043D\u0430 1",
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "Axis": 0,
+      "Width": 400,
+      "Height": 300,
+      "Thickness": 12,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "07_PerforatedPlate",
+      "Values": {
+        "Dimensions.Width": "400",
+        "Dimensions.Depth": "300",
+        "Dimensions.Thickness": "12",
+        "Dimensions.StepU": "200",
+        "Dimensions.StepV": "150",
+        "Dimensions.HoleDiameter": "24"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u041F\u0435\u0440\u0444\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043F\u043B\u0430\u0441\u0442\u0438\u043D\u0430 2",
+      "X": 12,
+      "Y": 0,
+      "Z": 0,
+      "Axis": 0,
+      "Width": 400,
+      "Height": 300,
+      "Thickness": 12,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "07_PerforatedPlate",
+      "Values": {
+        "Dimensions.Width": "400",
+        "Dimensions.Depth": "300",
+        "Dimensions.Thickness": "12",
+        "Dimensions.StepU": "200",
+        "Dimensions.StepV": "150",
+        "Dimensions.HoleDiameter": "24"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u041F\u0435\u0440\u0444\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u0430\u044F \u043F\u043B\u0430\u0441\u0442\u0438\u043D\u0430 3",
+      "X": 24,
+      "Y": 0,
+      "Z": 0,
+      "Axis": 0,
+      "Width": 400,
+      "Height": 300,
+      "Thickness": 12,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "07_PerforatedPlate",
+      "Values": {
+        "Dimensions.Width": "400",
+        "Dimensions.Depth": "300",
+        "Dimensions.Thickness": "12",
+        "Dimensions.StepU": "200",
+        "Dimensions.StepV": "150",
+        "Dimensions.HoleDiameter": "24"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u0411\u043E\u043B\u0442\u043E\u0432\u043E\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442 1",
+      "X": -3,
+      "Y": -100,
+      "Z": -75,
+      "Axis": 0,
+      "Width": 0,
+      "Height": 0,
+      "Thickness": 36,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "04_BoltAssembly",
+      "Values": {
+        "Dimensions.Diameter": "M20",
+        "Dimensions.Length": "70",
+        "Dimensions.Grip": "36",
+        "Components.Head": "True",
+        "Components.HeadWasher": "True",
+        "Components.NutWasher": "True",
+        "Components.NutCount": "1"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u0411\u043E\u043B\u0442\u043E\u0432\u043E\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442 2",
+      "X": -3,
+      "Y": -100,
+      "Z": 75,
+      "Axis": 0,
+      "Width": 0,
+      "Height": 0,
+      "Thickness": 36,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "04_BoltAssembly",
+      "Values": {
+        "Dimensions.Diameter": "M20",
+        "Dimensions.Length": "70",
+        "Dimensions.Grip": "36",
+        "Components.Head": "True",
+        "Components.HeadWasher": "True",
+        "Components.NutWasher": "True",
+        "Components.NutCount": "1"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u0411\u043E\u043B\u0442\u043E\u0432\u043E\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442 3",
+      "X": -3,
+      "Y": 100,
+      "Z": -75,
+      "Axis": 0,
+      "Width": 0,
+      "Height": 0,
+      "Thickness": 36,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "04_BoltAssembly",
+      "Values": {
+        "Dimensions.Diameter": "M20",
+        "Dimensions.Length": "70",
+        "Dimensions.Grip": "36",
+        "Components.Head": "True",
+        "Components.HeadWasher": "True",
+        "Components.NutWasher": "True",
+        "Components.NutCount": "1"
+      }
+    },
+    {
+      "Kind": "STDL",
+      "Name": "\u0411\u043E\u043B\u0442\u043E\u0432\u043E\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442 4",
+      "X": -3,
+      "Y": 100,
+      "Z": 75,
+      "Axis": 0,
+      "Width": 0,
+      "Height": 0,
+      "Thickness": 36,
+      "Bevel": 0,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "04_BoltAssembly",
+      "Values": {
+        "Dimensions.Diameter": "M20",
+        "Dimensions.Length": "70",
+        "Dimensions.Grip": "36",
+        "Components.Head": "True",
+        "Components.HeadWasher": "True",
+        "Components.NutWasher": "True",
+        "Components.NutCount": "1"
+      }
+    }
+  ],
+  "AllowAabbOverlap": true,
+  "CheckExternal": true
+}

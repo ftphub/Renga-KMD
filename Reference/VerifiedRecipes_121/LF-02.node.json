@@ -1,0 +1,23 @@
+{
+  "Name": "LF-02 \u00B7 \u0424\u0430\u0441\u043E\u043D\u043A\u0430 \u0441\u043E \u0441\u043A\u043E\u0441\u043E\u043C",
+  "Anchor": "\u0422\u043E\u0447\u043A\u0430 XYZ",
+  "Parts": [
+    {
+      "Kind": "\u0424\u0430\u0441\u043E\u043D\u043A\u0430 \u0441\u043E \u0441\u043A\u043E\u0441\u043E\u043C",
+      "Name": "\u0424\u0430\u0441\u043E\u043D\u043A\u0430",
+      "X": 0,
+      "Y": 0,
+      "Z": 0,
+      "Axis": 1,
+      "Width": 400,
+      "Height": 300,
+      "Thickness": 12,
+      "Bevel": 80,
+      "Style": "00000000-0000-0000-0000-000000000000",
+      "Template": "",
+      "Values": {}
+    }
+  ],
+  "AllowAabbOverlap": false,
+  "CheckExternal": true
+}

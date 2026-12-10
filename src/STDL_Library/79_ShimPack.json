@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Пакет регулировочных пластин",
+    "description": "Пакет регулировочных пластин. Отдельные тела в составе одного стиля.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Width",
+          "text": "Ширина",
+          "type": "Length",
+          "default": 160,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Высота",
+          "type": "Length",
+          "default": 120,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Thickness",
+          "text": "Толщина",
+          "type": "Length",
+          "default": 3,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Count",
+          "text": "Количество пластин",
+          "type": "Integer",
+          "default": 4,
+          "min": 1,
+          "max": 30
+        },
+        {
+          "name": "Gap",
+          "text": "Зазор между пластинами",
+          "type": "Length",
+          "default": 0,
+          "min": 0,
+          "max": 10000
+        }
+      ]
+    },
+    {
+      "name": "Holes",
+      "text": "Сетка отверстий",
+      "params": [
+        {
+          "name": "NX",
+          "text": "Количество X",
+          "type": "Integer",
+          "default": 2,
+          "min": 0,
+          "max": 16
+        },
+        {
+          "name": "NY",
+          "text": "Количество Y",
+          "type": "Integer",
+          "default": 2,
+          "min": 0,
+          "max": 16
+        },
+        {
+          "name": "StepX",
+          "text": "Шаг X",
+          "type": "Length",
+          "default": 80,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "StepY",
+          "text": "Шаг Y",
+          "type": "Length",
+          "default": 60,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "OffsetX",
+          "text": "Смещение X",
+          "type": "Length",
+          "default": 0,
+          "min": -10000,
+          "max": 10000
+        },
+        {
+          "name": "OffsetY",
+          "text": "Смещение Y",
+          "type": "Length",
+          "default": 0,
+          "min": -10000,
+          "max": 10000
+        },
+        {
+          "name": "Hole",
+          "text": "Диаметр отверстия",
+          "type": "Length",
+          "default": 22,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

@@ -1,0 +1,16 @@
+Renga KMD 1.4.0 RC — offline source verification
+Protected files byte-identical: 426
+Changed existing files: BUILD.ps1, README.md, src/BetaWindow.cs, src/DeliveryWindow.cs, src/FastenerCore.cs, src/FullLab.cs, src/LabWindow.cs, src/NumberingCore.cs, src/Plugin.cs, src/RengaKMD.Lab.csproj, src/RengaKMD.Lab.rndesc, src/StdlLibraryCore.cs, src/UnifiedDiagnostics.cs, src/WorkbenchWindow.cs
+New files: QUICKSTART_140.md, src/StdlConstraints.cs, src/KmdDrawingAutomation.cs, src/KmdDrawingWindow.cs, src/KmdDrawingHoles.cs, src/KmdWeldGraphics.cs
+Lexical delimiter scan: 15 changed/new C# files; not compilation.
+Descriptor/build expected version: 1.4.0.0. UnifiedDiagnostics has no SaveAs/CloseProject/OpenProject/reference SHA gate.
+PASS: 58 recipes x 2 parameter sets; formula shapes, positive dimensions, nominal M20 hole/bolt geometry and conservative internal AABB compatibility.
+Families: {'Базы и башмаки': 12, 'Стыки и накладки': 12, 'Опоры и консоли': 12, 'Фасонки и связи': 11, 'Рёбра и диафрагмы': 9, 'Заглушки и обоймы': 2}
+Default component slots: 188
+Not checked: compilation, Renga geometry/host compatibility, structural suitability, Windows UI.
+
+PASS: 104 RST / 104 JSON / 104 Lua; ZIP CRC; extracted source equality; version field; default schema constraints.
+Fields: {'Boolean': 33, 'Id': 104, 'Integer': 49, 'Length': 633, 'Real': 11, 'String': 272, 'UserEnum': 42}
+Not verified: official RST checksum algorithm, C# compilation, COM parameter behaviour, actual Renga geometry or IFC.
+
+Windows compile / actual COM / real drawing render: NOT RUN.

@@ -1,0 +1,5 @@
+Protected files byte-identical to 1.3.0: 411
+Extended RST: 104; legacy RST: 7
+Changed existing files: README.md, src/BetaWindow.cs, src/DeliveryCore.cs, src/DeliveryWindow.cs, src/FullLab.cs, src/LabWindow.cs, src/RengaKMD.Lab.csproj, src/RengaKMD.Lab.rndesc, src/StdlLibraryCore.cs, src/StdlLibraryWindow.cs, src/UiAudit.cs, src/WorkbenchWindow.cs
+New source: src/UnifiedDiagnostics.cs
+Static checks only: no Windows COM/WPF compilation, no Renga runtime.

@@ -1,0 +1,1 @@
+Static comparison: all 51 BOUNDARY_FAIL cases match the localized-enum preflight guard exactly; 40 alternative enum cases remain eligible. All original RST bytes preserved. No Windows compilation or Renga execution. No guarantee that the crash is resolved.

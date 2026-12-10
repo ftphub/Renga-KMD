@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Болт с цилиндрической головкой",
+    "description": "Болт с цилиндрической головкой. Единый принцип головки; углубление отключаемое.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Диаметр стержня",
+          "type": "Length",
+          "default": 16,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Length",
+          "text": "Длина",
+          "type": "Length",
+          "default": 60,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadD",
+          "text": "Диаметр головки",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "HeadH",
+          "text": "Высота головки",
+          "type": "Length",
+          "default": 16,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Socket",
+          "text": "Размер углубления под ключ",
+          "type": "Length",
+          "default": 14,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SocketDepth",
+          "text": "Глубина углубления",
+          "type": "Length",
+          "default": 8,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Recess",
+          "text": "Шестигранное углубление",
+          "type": "Boolean",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "ports": []
+}

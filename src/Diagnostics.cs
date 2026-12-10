@@ -10,7 +10,7 @@ internal sealed class Diagnostics(IApplication app)
     private static string Vec(Vector3D p) => $"({F(p.X)}; {F(p.Y)}; {F(p.Z)})";
     private IProject Project() => app.Project ?? throw new InvalidOperationException("Откройте проект Renga.");
     private static string TypeName(Guid g) => g == EntityTypes.Beam ? "Балка" : g == EntityTypes.Column ? "Колонна" : g == EntityTypes.Plate ? "Пластина" : g == EntityTypes.AssemblyInstance ? "Сборка" : g == EntityTypes.Hole ? "Отверстие" : g == EntityTypes.Element ? "Элемент" : g.ToString();
-    private string Header(IProject p) => $"Renga KMD Lab 0.4.1\n{app.ProductName} {app.VersionS}\n{DateTime.Now:O}\nПроект: {p.FilePath}\n";
+    private string Header(IProject p) => $"Renga KMD 1.5.0 PRE-RELEASE\n{app.ProductName} {app.VersionS}\n{DateTime.Now:O}\nПроект: {p.FilePath}\n";
     public string Inventory()
     {
         var p = Project(); var s = new StringBuilder(Header(p));
@@ -65,6 +65,7 @@ internal sealed class Diagnostics(IApplication app)
         }
         return s.ToString();
     }
+    public string DrawingInventory(){var p=Project();var s=new StringBuilder(Header(p));s.AppendLine("READ ONLY · параметры всех листов, без изменений проекта");foreach(int id in p.Drawings2.GetIds()){try{var e=p.Drawings2.GetById(id);s.AppendLine($"\nЛист {e.Name}; ID {id}; GUID {e.UniqueId}");if(e is not IModel dm)continue;var os=dm.GetObjects();foreach(int oid in os.GetIds()){var o=os.GetById(oid);if(o==null)continue;try{s.AppendLine($"\n--- {o.Name} | {o.ObjectType} | ID {o.Id} | GUID {o.UniqueIdS} ---");Try(s,"Параметры",()=>Dump(o.GetParameters(),s));Try(s,"Размещение 2D",()=>{if(o is IPlacement2DObject a){var q=a.GetPlacement();s.AppendLine($"Origin=({F(q.Origin.X)}, {F(q.Origin.Y)}); X=({F(q.AxisX.X)}, {F(q.AxisX.Y)})");}});Try(s,"Границы",()=>{if(o is IRectBoundedObject b){var r=b.BoundRect;s.AppendLine($"HasContent={b.HasContent}; bounds={F(r.Left)},{F(r.Bottom)},{F(r.Right)},{F(r.Top)}");}if(o is ITextObject t){var r=t.BoundRect;s.AppendLine($"Text bounds={F(r.Left)},{F(r.Bottom)},{F(r.Right)},{F(r.Top)}");}});}catch(Exception ex){s.AppendLine("Объект недоступен: "+ex.Message);}}}catch(Exception ex){s.AppendLine("Лист недоступен: "+ex.Message);}}s.AppendLine("\nСпецификации: "+p.Schedules.Count);foreach(int id in p.Schedules.GetIds()){try{var e=p.Schedules.GetById(id);s.AppendLine($"{e.Name} | ID={id} | GUID={e.UniqueId}");if(e is IParameterContainer pc)Dump(pc,s);}catch(Exception ex){s.AppendLine(ex.Message);}}return s.ToString();}
     private static void Describe(IProject p,IModelObject o,StringBuilder s)
     {
         s.AppendLine($"\n--- {o.Name} | {TypeName(o.ObjectType)} | ID {o.Id} | GUID {o.UniqueIdS} ---");

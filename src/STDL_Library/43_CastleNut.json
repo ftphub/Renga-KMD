@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "defaultName": "КМД — Корончатая гайка",
+    "description": "Корончатая гайка. Без моделирования резьбы; вставка/колпачок условные.",
+    "version": "0.3.0",
+    "author": "Renga STDL KMD"
+  },
+  "styleParameters": [
+    {
+      "name": "General",
+      "text": "Общие",
+      "params": [
+        {
+          "name": "Material",
+          "text": "Материал",
+          "type": "Id",
+          "entityTypeId": "0abcb18f-0aaf-4509-bf89-5c5fad9d5d8b"
+        },
+        {
+          "name": "Mark",
+          "text": "Марка",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Standard",
+          "text": "Стандарт / ТУ (справочно)",
+          "type": "String",
+          "default": "—"
+        },
+        {
+          "name": "Grade",
+          "text": "Марка стали / класс прочности (справочно)",
+          "type": "String",
+          "default": "—"
+        }
+      ]
+    },
+    {
+      "name": "Dimensions",
+      "text": "Размеры, мм",
+      "params": [
+        {
+          "name": "Diameter",
+          "text": "Диаметр стержня",
+          "type": "Length",
+          "default": 16,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Across",
+          "text": "Размер под ключ",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "Height",
+          "text": "Высота",
+          "type": "Length",
+          "default": 24,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SlotW",
+          "text": "Ширина прорези",
+          "type": "Length",
+          "default": 4,
+          "min": 0.1,
+          "max": 10000
+        },
+        {
+          "name": "SlotH",
+          "text": "Глубина прорези",
+          "type": "Length",
+          "default": 6,
+          "min": 0.1,
+          "max": 10000
+        }
+      ]
+    }
+  ],
+  "ports": []
+}
